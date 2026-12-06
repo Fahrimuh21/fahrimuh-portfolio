@@ -113,11 +113,11 @@ const awards = [
 </script>
 
 <template>
-  <section id="projects" class="border-t border-white/5 bg-navy-900 py-20 md:py-24">
+  <section id="projects" class="border-b border-slate-800/80 bg-navy-900 py-20 md:py-24">
     <div class="mx-auto max-w-6xl px-6">
-      <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
-        <div class="text-center md:text-left">
-          <h2 class="text-3xl font-extrabold tracking-wide text-limeaccent-400 sm:text-4xl">
+      <div class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
+        <div>
+          <h2 class="text-3xl font-extrabold tracking-wide text-accent-400 sm:text-4xl">
             SELECTED PROJECTS
           </h2>
           <p class="mt-1 text-sm text-slate-400">
@@ -125,17 +125,16 @@ const awards = [
           </p>
         </div>
 
-        <!-- Category Filter -->
         <div class="flex flex-wrap gap-2">
           <button
             v-for="cat in categories"
             :key="cat"
             type="button"
-            class="rounded-full px-4 py-1.5 text-xs font-bold transition"
+            class="rounded-full px-4 py-1.5 text-xs font-bold transition-colors"
             :class="
               selectedCategory === cat
-                ? 'bg-limeaccent-400 text-navy-950'
-                : 'border border-white/10 bg-navy-850 text-slate-300 hover:border-limeaccent-400/50'
+                ? 'bg-accent-400 text-navy-950'
+                : 'border border-slate-800 bg-navy-950 text-slate-300 hover:border-accent-400/60'
             "
             @click="selectedCategory = cat"
           >
@@ -144,25 +143,18 @@ const awards = [
         </div>
       </div>
 
-      <!-- Projects Grid -->
       <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <article
           v-for="project in filteredProjects"
           :key="project.title"
-          class="flex flex-col justify-between rounded-2xl border border-white/10 bg-navy-850 p-6 transition duration-200 hover:-translate-y-1 hover:border-limeaccent-400/50"
+          class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-navy-950 p-6 transition-colors hover:border-accent-400/50"
         >
           <div>
-            <!-- Screenshot Placeholder Slot -->
-            <slot :name="`screenshot-${project.title.toLowerCase().replace(/\s+/g, '-')}`">
-              <div
-                class="mb-4 flex h-32 items-center justify-center rounded-xl border border-white/5 bg-navy-950/70 text-xs font-semibold tracking-wider text-slate-500"
-              >
-                {{ project.title }} Preview
-              </div>
-            </slot>
+            <!-- Optional screenshot slot when a real image is provided -->
+            <slot :name="`screenshot-${project.title.toLowerCase().replace(/\s+/g, '-')}`" />
 
             <div class="flex items-center justify-between gap-2">
-              <span class="rounded-full bg-limeaccent-400/15 px-3 py-1 text-[11px] font-bold text-limeaccent-400">
+              <span class="rounded-full bg-accent-400/15 px-3 py-1 text-[11px] font-bold text-accent-400">
                 {{ project.type }}
               </span>
               <span class="text-[11px] font-medium text-slate-400">{{ project.role }}</span>
@@ -176,12 +168,12 @@ const awards = [
             </p>
           </div>
 
-          <div class="mt-6 border-t border-white/10 pt-4">
+          <div class="mt-6 border-t border-slate-800 pt-4">
             <div class="flex flex-wrap gap-1.5">
               <span
                 v-for="tech in project.tags"
                 :key="tech"
-                class="rounded bg-navy-950 px-2 py-1 text-[10px] font-semibold text-slate-300"
+                class="rounded bg-navy-900 px-2.5 py-1 text-[10px] font-semibold text-slate-300"
               >
                 {{ tech }}
               </span>
@@ -192,7 +184,7 @@ const awards = [
                 :href="project.link"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 text-xs font-bold text-limeaccent-400 hover:underline"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-accent-400 hover:underline"
               >
                 <span>{{ project.linkLabel }}</span>
                 <svg
@@ -211,18 +203,17 @@ const awards = [
         </article>
       </div>
 
-      <!-- Highlights / Awards Strip -->
-      <div class="mt-16 rounded-2xl border border-white/10 bg-navy-850 p-6 sm:p-8">
-        <h3 class="text-lg font-extrabold tracking-wide text-limeaccent-400">
+      <div class="mt-16 rounded-2xl border border-slate-800 bg-navy-950 p-6 sm:p-8">
+        <h3 class="text-lg font-extrabold tracking-wide text-accent-400">
           HONORS &amp; ACHIEVEMENTS
         </h3>
         <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div
             v-for="award in awards"
             :key="award.title"
-            class="rounded-xl border border-white/5 bg-navy-900/90 p-4 transition hover:border-limeaccent-400/30"
+            class="rounded-xl border border-slate-800/80 bg-navy-900 p-4"
           >
-            <span class="text-[11px] font-extrabold text-limeaccent-400">{{ award.badge }}</span>
+            <span class="text-[11px] font-extrabold text-accent-400">{{ award.badge }}</span>
             <p class="mt-1 text-sm font-bold text-white">{{ award.title }}</p>
             <p class="mt-1 text-xs text-slate-400">{{ award.role }}</p>
           </div>

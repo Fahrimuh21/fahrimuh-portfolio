@@ -18,10 +18,10 @@ function submitForm() {
 </script>
 
 <template>
-  <section id="contact" class="border-t border-white/5 bg-navy-950 py-20 md:py-24">
+  <section id="contact" class="bg-navy-950 py-20 md:py-24">
     <div class="mx-auto max-w-4xl px-6">
       <div class="text-center">
-        <h2 class="text-3xl font-extrabold tracking-wide text-limeaccent-400 sm:text-4xl">
+        <h2 class="text-3xl font-extrabold tracking-wide text-accent-400 sm:text-4xl">
           LET'S HAVE A CHAT
         </h2>
         <p class="mt-2 text-sm text-slate-400">
@@ -29,8 +29,7 @@ function submitForm() {
         </p>
       </div>
 
-      <div class="mt-10 grid gap-8 rounded-3xl border border-white/10 bg-navy-850 p-6 sm:p-8 md:grid-cols-5">
-        <!-- Contact Details -->
+      <div class="mt-10 grid gap-8 rounded-2xl border border-slate-800 bg-navy-900 p-6 sm:p-8 md:grid-cols-5">
         <div class="space-y-4 md:col-span-2">
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Location</p>
@@ -38,13 +37,13 @@ function submitForm() {
           </div>
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Phone / WhatsApp</p>
-            <a href="tel:+6288226534051" class="text-sm font-semibold text-white hover:text-limeaccent-400">
+            <a href="tel:+6288226534051" class="text-sm font-semibold text-white hover:text-accent-400">
               +62 882 2653 4051
             </a>
           </div>
           <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Email</p>
-            <a href="mailto:fahrimuh775@gmail.com" class="text-sm font-semibold text-white hover:text-limeaccent-400">
+            <a href="mailto:fahrimuh775@gmail.com" class="text-sm font-semibold text-white hover:text-accent-400">
               fahrimuh775@gmail.com
             </a>
           </div>
@@ -54,7 +53,7 @@ function submitForm() {
               href="https://www.linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-lg border border-white/15 bg-navy-900 px-3 py-1.5 text-xs font-bold text-slate-200 transition hover:border-limeaccent-400 hover:text-limeaccent-400"
+              class="rounded-lg border border-slate-700 bg-navy-950 px-3 py-1.5 text-xs font-bold text-slate-200 transition-colors hover:border-accent-400 hover:text-accent-400"
             >
               LinkedIn: Muhammad Fahri
             </a>
@@ -62,14 +61,13 @@ function submitForm() {
               href="https://github.com/Fahrimuh21"
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-lg border border-white/15 bg-navy-900 px-3 py-1.5 text-xs font-bold text-slate-200 transition hover:border-limeaccent-400 hover:text-limeaccent-400"
+              class="rounded-lg border border-slate-700 bg-navy-950 px-3 py-1.5 text-xs font-bold text-slate-200 transition-colors hover:border-accent-400 hover:text-accent-400"
             >
               GitHub: Muhammad Fahri
             </a>
           </div>
         </div>
 
-        <!-- Interactive Contact Form -->
         <form class="space-y-4 md:col-span-3" @submit.prevent="submitForm">
           <div>
             <label for="contact-name" class="mb-1 block text-xs font-semibold text-slate-300">Your Name</label>
@@ -79,7 +77,7 @@ function submitForm() {
               type="text"
               required
               placeholder="Your full name"
-              class="w-full rounded-xl border border-white/10 bg-navy-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-limeaccent-400 focus:outline-none"
+              class="w-full rounded-xl border border-slate-800 bg-navy-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-accent-400 focus:outline-none"
             />
           </div>
           <div>
@@ -90,7 +88,7 @@ function submitForm() {
               type="email"
               required
               placeholder="email@domain.com"
-              class="w-full rounded-xl border border-white/10 bg-navy-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-limeaccent-400 focus:outline-none"
+              class="w-full rounded-xl border border-slate-800 bg-navy-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-accent-400 focus:outline-none"
             />
           </div>
           <div>
@@ -101,24 +99,24 @@ function submitForm() {
               rows="3"
               required
               placeholder="Tell me about your project or collaboration..."
-              class="w-full rounded-xl border border-white/10 bg-navy-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-limeaccent-400 focus:outline-none"
+              class="w-full rounded-xl border border-slate-800 bg-navy-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-accent-400 focus:outline-none"
             ></textarea>
           </div>
 
           <button
             type="submit"
-            class="inline-flex items-center justify-center rounded-full bg-limeaccent-400 px-7 py-3 text-xs font-extrabold tracking-widest text-navy-950 transition hover:bg-limeaccent-500"
+            class="inline-flex items-center justify-center rounded-full bg-accent-400 px-7 py-3 text-xs font-extrabold tracking-widest text-navy-950 transition-colors hover:bg-accent-500"
           >
             SUBMIT HERE
           </button>
 
-          <p v-if="submitted" class="text-xs font-semibold text-limeaccent-400">
+          <p v-if="submitted" class="text-xs font-semibold text-accent-400">
             Message prepared! Opening your email client to contact fahrimuh775@gmail.com.
           </p>
         </form>
       </div>
 
-      <footer class="mt-14 border-t border-white/5 pt-6 text-center text-xs text-slate-500">
+      <footer class="mt-14 border-t border-slate-800/80 pt-6 text-center text-xs text-slate-500">
         &copy; {{ new Date().getFullYear() }} Muhammad Fahri. Built with Vue 3 &amp; Tailwind CSS.
       </footer>
     </div>
