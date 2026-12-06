@@ -22,82 +22,82 @@ const expertiseBars = [
 </script>
 
 <template>
-  <section class="hero-glow relative overflow-hidden pb-20 pt-12 md:pb-24 md:pt-16">
-    <div class="mx-auto max-w-6xl px-6 text-center">
-      <!-- University Badge -->
-      <p
-        class="mb-3 inline-block rounded-full border border-limeaccent-400/30 bg-limeaccent-400/10 px-4 py-1 text-xs font-semibold tracking-wider text-limeaccent-400"
-      >
-        S1 Informatics — Diponegoro University
-      </p>
-
-      <!-- Main Headline -->
-      <h1 class="mx-auto max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl md:text-6xl">
-        I'm <span class="text-limeaccent-400">Muhammad Fahri</span>
-        <span class="mt-2 block text-xl font-bold text-slate-200 sm:text-2xl md:text-3xl">
-          Back-End Developer &amp; UI/UX Researcher
-        </span>
-      </h1>
-
-      <!-- Centerpiece Portrait + Floating Cards -->
-      <div class="relative mx-auto mt-10 flex max-w-4xl flex-col items-center justify-center md:mt-14">
-        <!-- Floating Left Card -->
-        <div
-          class="glass-card z-20 mb-6 w-full max-w-xs rounded-2xl p-4 text-left shadow-2xl transition hover:-translate-y-1 md:absolute md:left-0 md:top-16 md:mb-0 md:-rotate-3"
-        >
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-white">Awardee BSI Scholarship Unggulan</span>
-            <span class="rounded bg-limeaccent-400/20 px-2 py-0.5 text-[11px] font-bold text-limeaccent-400">
-              2024
-            </span>
-          </div>
-          <p class="mt-2 text-xs leading-relaxed text-slate-300">
-            S1 Informatics at Diponegoro University (GPA <strong class="text-white">3.69/4.00</strong>) &amp; Vice
-            Chairman of Anforcom.
-          </p>
+  <section class="border-b border-slate-800/80 bg-navy-950 py-16 md:py-24">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12">
+      <!-- Left Editorial Column -->
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-navy-900 px-3.5 py-1.5 text-xs font-semibold text-accent-400">
+          <span>S1 Informatics — Diponegoro University</span>
+          <span class="text-slate-600">•</span>
+          <span class="text-slate-300">GPA 3.69/4.00</span>
         </div>
 
-        <!-- Portrait / Avatar Container -->
-        <div class="relative z-10 flex flex-col items-center">
-          <div
-            class="relative h-72 w-64 overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-navy-800 to-navy-950 shadow-2xl sm:h-80 sm:w-72"
+        <h1 class="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl md:text-6xl">
+          I'm <span class="text-accent-400">Muhammad Fahri</span>
+        </h1>
+        <p class="mt-3 text-xl font-bold text-slate-300 sm:text-2xl">
+          Back-End Developer &amp; UI/UX Researcher
+        </p>
+
+        <p class="mt-5 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">
+          Building reliable web systems with Laravel, Golang, Node.js, and Vue.js while crafting
+          human-centered digital products validated through Figma, Maze, and SUS.
+        </p>
+
+        <!-- Primary Actions -->
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="#projects"
+            class="inline-flex items-center gap-2 rounded-full bg-accent-400 px-7 py-3 text-xs font-extrabold tracking-widest text-navy-950 transition-colors hover:bg-accent-500"
           >
+            MY PROJECTS
+          </a>
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-navy-900 px-6 py-3 text-xs font-bold tracking-wider text-slate-200 transition-colors hover:border-accent-400 hover:text-white"
+          >
+            LET'S TALK
+          </a>
+        </div>
+
+        <!-- Credential Strip -->
+        <div class="mt-10 grid gap-4 border-t border-slate-800/80 pt-6 sm:grid-cols-2">
+          <div>
+            <p class="text-xs font-bold text-white">Awardee BSI Scholarship Unggulan 2024</p>
+            <p class="mt-1 text-xs text-slate-400">Academic &amp; leadership scholarship recipient</p>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-white">Vice Chairman of Anforcom</p>
+            <p class="mt-1 text-xs text-slate-400">Annual Informatics Competition, Undip</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visual & Expertise Column -->
+      <div class="space-y-4 lg:col-span-5">
+        <div class="overflow-hidden rounded-2xl border border-slate-800 bg-navy-900">
+          <div class="aspect-[4/4.3] w-full overflow-hidden bg-navy-850">
             <slot name="portrait">
-              <!-- Placeholder slot for personal photo -->
               <img
-                src="https://placehold.co/480x560/151B2E/38BDF8?text=Muhammad+Fahri"
+                src="https://placehold.co/480x520/151D31/38BDF8?text=Muhammad+Fahri"
                 alt="Muhammad Fahri"
                 class="h-full w-full object-cover object-top"
               />
             </slot>
-            <div
-              class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-navy-950 via-navy-950/60 to-transparent"
-            ></div>
           </div>
-
-          <!-- Lime-Yellow CTA Pill -->
-          <a
-            href="#projects"
-            class="z-20 -mt-5 inline-flex items-center gap-2 rounded-full bg-limeaccent-400 px-7 py-3 text-xs font-extrabold tracking-widest text-navy-950 shadow-lg shadow-limeaccent-400/20 transition hover:scale-105 hover:bg-limeaccent-500"
-          >
-            MY PROJECTS
-          </a>
         </div>
 
-        <!-- Floating Right Card (MY EXPERTISE) -->
-        <div
-          class="glass-card z-20 mt-6 w-full max-w-xs rounded-2xl p-4 text-left shadow-2xl transition hover:-translate-y-1 md:absolute md:right-0 md:top-10 md:mt-0 md:rotate-3"
-        >
-          <p class="mb-3 text-xs font-extrabold tracking-wider text-white">MY EXPERTISE</p>
-          <div class="space-y-3 text-xs">
+        <div class="rounded-2xl border border-slate-800 bg-navy-900 p-5">
+          <p class="mb-4 text-xs font-extrabold tracking-widest text-slate-300">MY EXPERTISE</p>
+          <div class="space-y-3.5">
             <div v-for="item in expertiseBars" :key="item.label">
-              <div class="mb-1 flex justify-between gap-2 text-[11px] font-semibold text-slate-200">
+              <div class="mb-1 flex justify-between gap-2 text-xs font-semibold text-slate-200">
                 <span>{{ item.label }}</span>
-                <span class="shrink-0 text-limeaccent-400">{{ item.level }}</span>
+                <span class="shrink-0 text-accent-400">{{ item.level }}</span>
               </div>
-              <p class="mb-1.5 text-[10px] text-slate-400">{{ item.detail }}</p>
-              <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                <div class="h-full rounded-full bg-limeaccent-400" :style="{ width: item.width }"></div>
+              <p class="mb-1.5 text-[11px] text-slate-400">{{ item.detail }}</p>
+              <div class="h-1.5 w-full overflow-hidden rounded-full bg-navy-950">
+                <div class="h-full rounded-full bg-accent-400" :style="{ width: item.width }"></div>
               </div>
             </div>
           </div>
