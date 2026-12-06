@@ -65,7 +65,7 @@ const expertiseBars = [
             <slot name="portrait">
               <!-- Placeholder slot for personal photo -->
               <img
-                src="https://placehold.co/480x560/151B2E/D9F154?text=Muhammad+Fahri"
+                src="https://placehold.co/480x560/151B2E/38BDF8?text=Muhammad+Fahri"
                 alt="Muhammad Fahri"
                 class="h-full w-full object-cover object-top"
               />

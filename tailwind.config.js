@@ -17,8 +17,8 @@ export default {
           800: '#1B233A'
         },
         limeaccent: {
-          400: '#D9F154',
-          500: '#C8E64C'
+          400: '#38BDF8',
+          500: '#0EA5E9'
         }
       }
     }
