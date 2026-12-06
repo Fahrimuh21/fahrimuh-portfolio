@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 
 const selectedCategory = ref('All')
 const categories = ['All', 'Web & IoT', 'UI/UX']
@@ -79,50 +79,47 @@ const filteredProjects = computed(() => {
 })
 
 const awards = [
-  {
-    badge: '1st Place',
-    title: 'UI/UX Challenge FIKOMDIGI FEST 2026',
-    role: 'UI/UX Researcher & Designer'
-  },
-  {
-    badge: '2nd Place',
-    title: 'HI-TECH 8 UI/UX Competition 2026',
-    role: 'UI/UX Researcher & Designer'
-  },
-  {
-    badge: '3rd Place',
-    title: 'Silogy National Competition 2026',
-    role: 'UI/UX Researcher & Designer'
-  },
-  {
-    badge: 'Top 7 Finalist',
-    title: 'UXVIDIA Arkavidia 10.0 ITB 2026',
-    role: 'UI/UX Researcher & Designer'
-  },
-  {
-    badge: 'Finalist',
-    title: 'ICPC Asia Jakarta Regional Contest 2025',
-    role: 'Competitive Programmer'
-  },
-  {
-    badge: 'Funded Proposal',
-    title: 'PKM Karsa Cipta 2026',
-    role: 'Software Engineer'
-  }
+  { badge: '1st Place', title: 'UI/UX Challenge FIKOMDIGI FEST 2026', role: 'UI/UX Researcher & Designer' },
+  { badge: '2nd Place', title: 'HI-TECH 8 UI/UX Competition 2026', role: 'UI/UX Researcher & Designer' },
+  { badge: '3rd Place', title: 'Silogy National Competition 2026', role: 'UI/UX Researcher & Designer' },
+  { badge: 'Top 7 Finalist', title: 'UXVIDIA Arkavidia 10.0 ITB 2026', role: 'UI/UX Researcher & Designer' },
+  { badge: 'Finalist', title: 'ICPC Asia Jakarta Regional Contest 2025', role: 'Competitive Programmer' },
+  { badge: 'Funded Proposal', title: 'PKM Karsa Cipta 2026', role: 'Software Engineer' }
 ]
+
+onMounted(() => {
+  const { gsap } = window
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (reducedMotion || !gsap) return
+
+  const Out = gsap.parseEase('Out') || 'power3.out'
+  gsap.from('.proj-card', {
+    y: 40,
+    opacity: 0,
+    duration: 0.9,
+    stagger: 0.08,
+    ease: Out,
+    scrollTrigger: {
+      trigger: '#projects',
+      start: 'top 75%',
+      once: true
+    }
+  })
+})
 </script>
 
 <template>
-  <section id="projects" class="border-b border-slate-800/80 bg-navy-900 py-20 md:py-24">
+  <section id="projects" class="border-b border-[#1c120a]/15 bg-[#edd9cf] py-20 text-[#1c120a] md:py-28">
     <div class="mx-auto max-w-6xl px-6">
-      <div class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
+      <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <h2 class="text-3xl font-extrabold tracking-wide text-accent-400 sm:text-4xl">
-            SELECTED PROJECTS
-          </h2>
-          <p class="mt-1 text-sm text-slate-400">
-            Web engineering, IoT monitoring systems, and Human-Centered UI/UX products.
+          <p class="font-label-caps text-[max(11px,calc(11.5*var(--u)))] uppercase tracking-[0.06em] text-[#3a2618]">
+            • • • &nbsp; UNIQUENESS &nbsp; • • •
           </p>
+          <h2 class="font-serif-display mt-3 text-4xl font-semibold uppercase leading-[0.85] tracking-[-0.012em] text-[#1c120a] sm:text-6xl">
+            SELECTED<br />
+            <span class="pl-8 sm:pl-16">PROJECTS</span>
+          </h2>
         </div>
 
         <div class="flex flex-wrap gap-2">
@@ -130,11 +127,11 @@ const awards = [
             v-for="cat in categories"
             :key="cat"
             type="button"
-            class="rounded-full px-4 py-1.5 text-xs font-bold transition-colors"
+            class="font-label-caps rounded-full px-4 py-2 text-[11px] uppercase tracking-[0.06em] transition-colors"
             :class="
               selectedCategory === cat
-                ? 'bg-accent-400 text-navy-950'
-                : 'border border-slate-800 bg-navy-950 text-slate-300 hover:border-accent-400/60'
+                ? 'bg-[#1c120a] text-[#f0e2d4]'
+                : 'border border-[#1c120a]/25 bg-transparent text-[#3a2618] hover:border-[#1c120a]'
             "
             @click="selectedCategory = cat"
           >
@@ -143,37 +140,38 @@ const awards = [
         </div>
       </div>
 
-      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <article
           v-for="project in filteredProjects"
           :key="project.title"
-          class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-navy-950 p-6 transition-colors hover:border-accent-400/50"
+          class="proj-card flex flex-col justify-between rounded-2xl border border-[#1c120a]/15 bg-[#f5e7df] p-6 shadow-[0_10px_30px_rgba(60,35,15,0.08)] transition-colors hover:border-[#1c120a]/40"
         >
           <div>
-            <!-- Optional screenshot slot when a real image is provided -->
             <slot :name="`screenshot-${project.title.toLowerCase().replace(/\s+/g, '-')}`" />
 
             <div class="flex items-center justify-between gap-2">
-              <span class="rounded-full bg-accent-400/15 px-3 py-1 text-[11px] font-bold text-accent-400">
+              <span class="font-label-caps rounded-full bg-[#c9926a]/25 px-3 py-1 text-[10px] uppercase tracking-[0.06em] text-[#3a2618]">
                 {{ project.type }}
               </span>
-              <span class="text-[11px] font-medium text-slate-400">{{ project.role }}</span>
+              <span class="text-[11px] font-semibold text-[#6d4638]">{{ project.role }}</span>
             </div>
 
-            <h3 class="mt-4 text-xl font-extrabold text-white">{{ project.title }}</h3>
-            <p class="mt-1 text-xs font-semibold text-slate-400">{{ project.subtitle }}</p>
+            <h3 class="font-serif-display mt-4 text-2xl font-semibold uppercase text-[#1c120a]">
+              {{ project.title }}
+            </h3>
+            <p class="mt-1 text-xs font-semibold text-[#6d4638]">{{ project.subtitle }}</p>
 
-            <p class="mt-3 text-xs leading-relaxed text-slate-300">
+            <p class="mt-3 text-xs leading-relaxed text-[#3a2618]">
               {{ project.description }}
             </p>
           </div>
 
-          <div class="mt-6 border-t border-slate-800 pt-4">
+          <div class="mt-6 border-t border-[#1c120a]/10 pt-4">
             <div class="flex flex-wrap gap-1.5">
               <span
                 v-for="tech in project.tags"
                 :key="tech"
-                class="rounded bg-navy-900 px-2.5 py-1 text-[10px] font-semibold text-slate-300"
+                class="rounded bg-[#edd9cf] px-2.5 py-1 text-[10px] font-semibold text-[#3a2618]"
               >
                 {{ tech }}
               </span>
@@ -184,38 +182,32 @@ const awards = [
                 :href="project.link"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 text-xs font-bold text-accent-400 hover:underline"
+                class="font-label-caps inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.06em] text-[#1c120a] underline-offset-4 hover:underline"
               >
                 <span>{{ project.linkLabel }}</span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="h-3.5 w-3.5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
+                <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
         </article>
       </div>
 
-      <div class="mt-16 rounded-2xl border border-slate-800 bg-navy-950 p-6 sm:p-8">
-        <h3 class="text-lg font-extrabold tracking-wide text-accent-400">
+      <!-- Honors & Achievements -->
+      <div class="mt-16 rounded-2xl border border-[#1c120a]/15 bg-[#f5e7df] p-6 sm:p-8">
+        <p class="font-label-caps text-xs uppercase tracking-[0.08em] text-[#3a2618]">
           HONORS &amp; ACHIEVEMENTS
-        </h3>
+        </p>
         <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div
             v-for="award in awards"
             :key="award.title"
-            class="rounded-xl border border-slate-800/80 bg-navy-900 p-4"
+            class="rounded-xl border border-[#1c120a]/10 bg-[#edd9cf]/60 p-4"
           >
-            <span class="text-[11px] font-extrabold text-accent-400">{{ award.badge }}</span>
-            <p class="mt-1 text-sm font-bold text-white">{{ award.title }}</p>
-            <p class="mt-1 text-xs text-slate-400">{{ award.role }}</p>
+            <span class="font-label-caps text-[10px] uppercase tracking-[0.06em] text-[#6d4638]">
+              {{ award.badge }}
+            </span>
+            <p class="mt-1 text-sm font-bold text-[#1c120a]">{{ award.title }}</p>
+            <p class="mt-1 text-xs text-[#3a2618]">{{ award.role }}</p>
           </div>
         </div>
       </div>

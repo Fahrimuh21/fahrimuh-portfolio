@@ -1,61 +1,91 @@
 <script setup>
-const highlights = [
-  { label: 'ICPC Asia Jakarta 2025', detail: 'Regional Competitive Programming Finalist' },
-  { label: 'PKM Karsa Cipta 2026', detail: 'Funded Proposal — Software Engineer' },
-  { label: 'OSN Informatics Tutor', detail: 'SMAN 2 Brebes & MAN 1 Yogyakarta' },
-  { label: 'BSI Scholarship Mentor', detail: 'Mentoring BSI Scholarship Pelajar' }
-]
+import { onMounted, ref } from 'vue'
+import { slatCanvas, makeRng } from '../utils/slatRenderer'
+
+const bandCanvas = ref(null)
+
+onMounted(async () => {
+  await document.fonts.load('600 40px "Cormorant Garamond"')
+
+  // Slat band strip transition (dark -> cream #edd9cf)
+  const bTex = document.createElement('canvas')
+  bTex.width = 600
+  bTex.height = 200
+  const bctx = bTex.getContext('2d')
+  const bRng = makeRng(11)
+
+  for (let i = 0; i < 600; i++) {
+    const lift = 0.5 + 0.3 * Math.sin((i / 600) * 2.2 * Math.PI + 1.3) + bRng() * 0.12
+    const wavyH = 0.6 - lift * 0.4
+    const g = bctx.createLinearGradient(0, 0, 0, 200)
+    g.addColorStop(0, 'rgb(4,4,4)')
+    g.addColorStop(Math.max(0.05, Math.min(0.95, wavyH)), 'rgb(60,60,60)')
+    g.addColorStop(1, 'rgb(255,255,255)')
+    bctx.fillStyle = g
+    bctx.fillRect(i, 0, 1, 200)
+  }
+
+  slatCanvas(
+    bandCanvas.value,
+    [
+      {
+        type: 'canvas',
+        el: bTex,
+        config: { xSquares: 150, ySquares: 40, blackPoint: 255, whitePoint: 0 }
+      }
+    ],
+    { bg: '#120c07', fill: '#edd9cf' }
+  )
+
+  const { gsap, SplitText } = window
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (reducedMotion || !gsap) return
+
+  const Out = gsap.parseEase('Out') || 'power3.out'
+  const splitQuote = new SplitText('.prologue-quote', { type: 'chars' })
+  gsap.from(splitQuote.chars, {
+    opacity: 0.12,
+    stagger: 0.1,
+    ease: Out,
+    scrollTrigger: {
+      trigger: '#about',
+      start: 'top 75%',
+      end: 'bottom 60%',
+      scrub: true
+    }
+  })
+
+  const splitTag = new SplitText('.prologue-tag', { type: 'words' })
+  gsap.from(splitTag.words, {
+    scale: 0,
+    opacity: 0,
+    duration: 1.2,
+    stagger: 0.05,
+    ease: Out,
+    scrollTrigger: { trigger: '.prologue-tag', start: 'top bottom', once: true }
+  })
+})
 </script>
 
 <template>
-  <section id="about" class="border-b border-slate-800/80 bg-navy-900 py-20 md:py-24">
-    <div class="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-12 lg:items-center">
-      <!-- Left: Heading & Bio -->
-      <div class="lg:col-span-7">
-        <h2 class="text-3xl font-extrabold tracking-wide text-accent-400 sm:text-4xl">
-          WHO AM I ?
-        </h2>
+  <section id="about" class="relative z-[3] overflow-hidden bg-[#120c07] px-6 py-24 lg:min-h-[95vh] lg:px-[calc(52*var(--u))] lg:py-[calc(110*var(--u))]">
+    <div class="mx-auto max-w-6xl">
+      <p
+        class="prologue-quote font-serif-display ml-auto max-w-[calc(760*var(--u))] text-left text-[calc(26*var(--u))] font-semibold uppercase leading-[1.03] tracking-[-0.005em] text-[#f0e2d4] lg:text-right lg:text-[calc(44*var(--u))]"
+      >
+        INFORMATICS UNDERGRADUATE AT DIPONEGORO UNIVERSITY BUILDING WEB SYSTEMS IN JAVASCRIPT, PHP, AND GOLANG WHILE CRAFTING HUMAN-CENTERED UI/UX AND MENTORING OSN &amp; BSI SCHOLARS
+      </p>
 
-        <div class="mt-6 space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          <p>
-            I am <strong class="text-white">Muhammad Fahri</strong>, an Informatics undergraduate student at
-            <strong class="text-white">Diponegoro University (2024–Now)</strong> with hands-on experience in web
-            development using <strong class="text-white">JavaScript, PHP, and Golang</strong>, working across
-            <strong class="text-white">Bootstrap, Tailwind CSS, Laravel, Gin, Node.js, and Vue.js</strong>.
-          </p>
-          <p>
-            In addition to back-end and full-stack development, I specialize in
-            <strong class="text-white">UI/UX design &amp; usability testing</strong>—applying Human-Centered Design
-            (HCD), Figma prototyping, Maze testing, and System Usability Scale (SUS) evaluations.
-          </p>
-          <p>
-            I also actively mentor students for the
-            <strong class="text-white">Informatics Olympiad (OSN)</strong> and serve as a mentor for
-            <strong class="text-white">BSI Scholarship Pelajar</strong>.
-          </p>
-        </div>
-
-        <div class="mt-8">
-          <a
-            href="#projects"
-            class="inline-flex items-center gap-2 rounded-full bg-accent-400 px-7 py-3 text-xs font-extrabold tracking-widest text-navy-950 transition-colors hover:bg-accent-500"
-          >
-            SHOW MY PROJECTS
-          </a>
-        </div>
-      </div>
-
-      <!-- Right: Structured Credential Grid -->
-      <div class="grid gap-4 sm:grid-cols-2 lg:col-span-5">
-        <div
-          v-for="item in highlights"
-          :key="item.label"
-          class="rounded-2xl border border-slate-800 bg-navy-950 p-5"
-        >
-          <p class="text-xs font-extrabold text-accent-400">{{ item.label }}</p>
-          <p class="mt-1.5 text-xs leading-relaxed text-slate-300">{{ item.detail }}</p>
-        </div>
+      <div class="mt-16 flex justify-center lg:mt-24">
+        <p class="prologue-tag font-label-caps text-[max(11px,calc(11.5*var(--u)))] uppercase tracking-[0.06em] text-[#f0e2d4]">
+          • • • &nbsp; ABOUT ME &nbsp; • • •
+        </p>
       </div>
     </div>
   </section>
+
+  <!-- Slat Band Transition -->
+  <div class="relative z-[3] h-[16vh] bg-[#120c07] lg:h-[26vh]">
+    <canvas ref="bandCanvas" class="block h-full w-full" />
+  </div>
 </template>

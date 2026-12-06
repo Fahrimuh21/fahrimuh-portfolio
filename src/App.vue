@@ -1,21 +1,119 @@
 <script setup>
-import Navbar from './components/Navbar.vue'
+import { onMounted, ref } from 'vue'
 import HeroSection from './components/HeroSection.vue'
 import WhoAmISection from './components/WhoAmISection.vue'
 import SkillsGrid from './components/SkillsGrid.vue'
 import ProjectsShowcase from './components/ProjectsShowcase.vue'
 import ContactSection from './components/ContactSection.vue'
+
+const soundOff = ref(false)
+const onLightStage = ref(false)
+
+onMounted(() => {
+  const { gsap, ScrollTrigger, CustomEase } = window
+  if (!gsap) return
+
+  gsap.registerPlugin(ScrollTrigger, CustomEase, window.SplitText)
+  gsap.config({ nullTargetWarn: false })
+
+  CustomEase.create('InOut', '0.76,0,0.24,1')
+  CustomEase.create('Out', '0.25,1,0.5,1')
+  CustomEase.create('In', '0.5,0,0.75,0')
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  let lenis = null
+  if (!reducedMotion && window.Lenis) {
+    lenis = new window.Lenis({
+      duration: 1.2,
+      smoothWheel: true,
+      touchMultiplier: 2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      infinite: false,
+      autoRaf: false
+    })
+    gsap.ticker.add((t) => lenis.raf(t * 1000))
+    gsap.ticker.lagSmoothing(0)
+    lenis.on('scroll', ScrollTrigger.update)
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href')
+      if (!id || id === '#') return
+      const target = id === '#top' ? 0 : document.querySelector(id)
+      if (target === null) return
+      e.preventDefault()
+      if (lenis) lenis.scrollTo(target, { duration: 1.6 })
+      else if (target === 0) window.scrollTo(0, 0)
+      else target.scrollIntoView()
+    })
+  })
+
+  ScrollTrigger.create({
+    trigger: '#stage-light',
+    start: 'top 10%',
+    end: 'bottom top',
+    onEnter: () => { onLightStage.value = true },
+    onLeave: () => { onLightStage.value = false },
+    onEnterBack: () => { onLightStage.value = true },
+    onLeaveBack: () => { onLightStage.value = false }
+  })
+
+  if (window.matchMedia('(hover: hover)').matches && !reducedMotion) {
+    document.querySelectorAll('.mag').forEach((el) => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect()
+        const dx = e.clientX - (r.left + r.width / 2)
+        const dy = e.clientY - (r.top + r.height / 2)
+        gsap.to(el, {
+          x: dx * 0.35,
+          y: dy * 0.35,
+          rotation: (dx / Math.max(1, r.width)) * 4,
+          duration: 0.6,
+          ease: 'power3.out'
+        })
+      })
+      el.addEventListener('mouseleave', () => {
+        gsap.to(el, {
+          x: 0,
+          y: 0,
+          rotation: 0,
+          duration: 1.2,
+          ease: 'elastic.out(1, 0.3)'
+        })
+      })
+    })
+  }
+})
 </script>
 
 <template>
-  <div class="min-h-screen bg-navy-950 text-slate-50">
-    <Navbar />
+  <div id="top" class="min-h-screen bg-[#120c07] text-[#f0e2d4]">
+    <!-- Fixed Sound / Equaliser Toggle -->
+    <button
+      type="button"
+      class="sound-btn fixed bottom-[22px] left-[18px] z-50 flex h-6 w-7 cursor-pointer items-end justify-between gap-[3px] bg-transparent p-1 max-lg:left-auto max-lg:right-[18px]"
+      :class="{ off: soundOff }"
+      aria-label="Toggle ambient sound"
+      @click="soundOff = !soundOff"
+    >
+      <span
+        v-for="n in 5"
+        :key="n"
+        class="sound-bar h-full w-[2px] origin-bottom transition-colors duration-300"
+        :class="onLightStage ? 'bg-[#1c120a]' : 'bg-[#f0e2d4]'"
+      />
+    </button>
+
     <main>
       <HeroSection />
       <WhoAmISection />
-      <SkillsGrid />
-      <ProjectsShowcase />
-      <ContactSection />
+      <div id="stage-light" class="bg-[#edd9cf] text-[#1c120a]">
+        <ProjectsShowcase />
+        <SkillsGrid />
+        <ContactSection />
+      </div>
     </main>
   </div>
 </template>

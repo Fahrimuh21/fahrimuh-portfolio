@@ -18,32 +18,35 @@ function submitForm() {
 </script>
 
 <template>
-  <section id="contact" class="bg-navy-950 py-20 md:py-24">
+  <section id="contact" class="bg-[#edd9cf] py-20 text-[#1c120a] md:py-24">
     <div class="mx-auto max-w-4xl px-6">
       <div class="text-center">
-        <h2 class="text-3xl font-extrabold tracking-wide text-accent-400 sm:text-4xl">
+        <p class="font-label-caps text-[max(11px,calc(11.5*var(--u)))] uppercase tracking-[0.06em] text-[#3a2618]">
+          • • • &nbsp; CONSULTATION &nbsp; • • •
+        </p>
+        <h2 class="font-serif-display mt-3 text-4xl font-semibold uppercase tracking-[-0.012em] text-[#1c120a] sm:text-5xl">
           LET'S HAVE A CHAT
         </h2>
-        <p class="mt-2 text-sm text-slate-400">
+        <p class="mt-2 text-sm text-[#6d4638]">
           Open for back-end development, UI/UX research collaboration, and mentoring opportunities.
         </p>
       </div>
 
-      <div class="mt-10 grid gap-8 rounded-2xl border border-slate-800 bg-navy-900 p-6 sm:p-8 md:grid-cols-5">
+      <div class="mt-10 grid gap-8 rounded-2xl border border-[#1c120a]/15 bg-[#f5e7df] p-6 sm:p-8 md:grid-cols-5">
         <div class="space-y-4 md:col-span-2">
           <div>
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Location</p>
-            <p class="text-sm font-semibold text-white">Brebes, Jawa Tengah, 52252</p>
+            <p class="font-label-caps text-[10px] uppercase tracking-wider text-[#6d4638]">Location</p>
+            <p class="text-sm font-semibold text-[#1c120a]">Brebes, Jawa Tengah, 52252</p>
           </div>
           <div>
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Phone / WhatsApp</p>
-            <a href="tel:+6288226534051" class="text-sm font-semibold text-white hover:text-accent-400">
+            <p class="font-label-caps text-[10px] uppercase tracking-wider text-[#6d4638]">Phone / WhatsApp</p>
+            <a href="tel:+6288226534051" class="text-sm font-semibold text-[#1c120a] hover:underline">
               +62 882 2653 4051
             </a>
           </div>
           <div>
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Email</p>
-            <a href="mailto:fahrimuh775@gmail.com" class="text-sm font-semibold text-white hover:text-accent-400">
+            <p class="font-label-caps text-[10px] uppercase tracking-wider text-[#6d4638]">Email</p>
+            <a href="mailto:fahrimuh775@gmail.com" class="text-sm font-semibold text-[#1c120a] hover:underline">
               fahrimuh775@gmail.com
             </a>
           </div>
@@ -53,7 +56,7 @@ function submitForm() {
               href="https://www.linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-lg border border-slate-700 bg-navy-950 px-3 py-1.5 text-xs font-bold text-slate-200 transition-colors hover:border-accent-400 hover:text-accent-400"
+              class="rounded-lg border border-[#1c120a]/20 bg-[#edd9cf] px-3 py-1.5 text-xs font-bold text-[#1c120a] transition-colors hover:border-[#1c120a]"
             >
               LinkedIn: Muhammad Fahri
             </a>
@@ -61,7 +64,7 @@ function submitForm() {
               href="https://github.com/Fahrimuh21"
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-lg border border-slate-700 bg-navy-950 px-3 py-1.5 text-xs font-bold text-slate-200 transition-colors hover:border-accent-400 hover:text-accent-400"
+              class="rounded-lg border border-[#1c120a]/20 bg-[#edd9cf] px-3 py-1.5 text-xs font-bold text-[#1c120a] transition-colors hover:border-[#1c120a]"
             >
               GitHub: Muhammad Fahri
             </a>
@@ -70,54 +73,54 @@ function submitForm() {
 
         <form class="space-y-4 md:col-span-3" @submit.prevent="submitForm">
           <div>
-            <label for="contact-name" class="mb-1 block text-xs font-semibold text-slate-300">Your Name</label>
+            <label for="contact-name" class="mb-1 block text-xs font-semibold text-[#3a2618]">Your Name</label>
             <input
               id="contact-name"
               v-model="form.name"
               type="text"
               required
               placeholder="Your full name"
-              class="w-full rounded-xl border border-slate-800 bg-navy-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-accent-400 focus:outline-none"
+              class="w-full rounded-xl border border-[#1c120a]/20 bg-[#edd9cf]/60 px-4 py-2.5 text-sm text-[#1c120a] placeholder-[#6d4638]/70 focus:border-[#1c120a] focus:outline-none"
             />
           </div>
           <div>
-            <label for="contact-email" class="mb-1 block text-xs font-semibold text-slate-300">Your Email</label>
+            <label for="contact-email" class="mb-1 block text-xs font-semibold text-[#3a2618]">Your Email</label>
             <input
               id="contact-email"
               v-model="form.email"
               type="email"
               required
               placeholder="email@domain.com"
-              class="w-full rounded-xl border border-slate-800 bg-navy-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-accent-400 focus:outline-none"
+              class="w-full rounded-xl border border-[#1c120a]/20 bg-[#edd9cf]/60 px-4 py-2.5 text-sm text-[#1c120a] placeholder-[#6d4638]/70 focus:border-[#1c120a] focus:outline-none"
             />
           </div>
           <div>
-            <label for="contact-message" class="mb-1 block text-xs font-semibold text-slate-300">Message</label>
+            <label for="contact-message" class="mb-1 block text-xs font-semibold text-[#3a2618]">Message</label>
             <textarea
               id="contact-message"
               v-model="form.message"
               rows="3"
               required
               placeholder="Tell me about your project or collaboration..."
-              class="w-full rounded-xl border border-slate-800 bg-navy-950 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-accent-400 focus:outline-none"
+              class="w-full rounded-xl border border-[#1c120a]/20 bg-[#edd9cf]/60 px-4 py-2.5 text-sm text-[#1c120a] placeholder-[#6d4638]/70 focus:border-[#1c120a] focus:outline-none"
             ></textarea>
           </div>
 
           <button
             type="submit"
-            class="inline-flex items-center justify-center rounded-full bg-accent-400 px-7 py-3 text-xs font-extrabold tracking-widest text-navy-950 transition-colors hover:bg-accent-500"
+            class="mag font-label-caps inline-flex items-center justify-center rounded-full bg-[#c9926a] px-7 py-3 text-[11px] uppercase tracking-[0.08em] text-[#f0e2d4] transition-colors hover:bg-[#1c120a]"
           >
             SUBMIT HERE
           </button>
 
-          <p v-if="submitted" class="text-xs font-semibold text-accent-400">
+          <p v-if="submitted" class="text-xs font-semibold text-[#3a2618]">
             Message prepared! Opening your email client to contact fahrimuh775@gmail.com.
           </p>
         </form>
       </div>
 
-      <footer class="mt-14 border-t border-slate-800/80 pt-6 text-center text-xs text-slate-500">
-        &copy; {{ new Date().getFullYear() }} Muhammad Fahri. Built with Vue 3 &amp; Tailwind CSS.
+      <footer class="mt-14 border-t border-[#1c120a]/15 pt-6 text-center text-xs text-[#6d4638]">
+        &copy; {{ new Date().getFullYear() }} Muhammad Fahri. Built with Vue 3, GSAP, Lenis &amp; WebGL Slat Renderer.
       </footer>
     </div>
   </section>

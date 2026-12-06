@@ -1,105 +1,300 @@
 <script setup>
-const expertiseBars = [
-  {
-    label: 'Back-End & Web Dev',
-    detail: 'JS, PHP, Golang, Laravel, Gin, Node.js, Vue.js',
-    level: 'Core',
-    width: '92%'
-  },
-  {
-    label: 'UI/UX & HCD',
-    detail: 'Figma, Maze, SUS Evaluation',
-    level: 'Awarded',
-    width: '94%'
-  },
-  {
-    label: 'Competitive Prog. & Mentoring',
-    detail: 'ICPC Finalist, OSN & BSI Mentor',
-    level: 'Strong',
-    width: '88%'
+import { onMounted, ref } from 'vue'
+import { slatCanvas, makeRng } from '../utils/slatRenderer'
+
+const wordmarkCanvas = ref(null)
+
+onMounted(async () => {
+  await Promise.all([
+    document.fonts.load('700 100px Syncopate'),
+    document.fonts.load('600 40px "Cormorant Garamond"'),
+    document.fonts.load('20px "Krona One"')
+  ])
+
+  const { gsap, SplitText } = window
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const isDesktop = window.innerWidth >= 992
+  const Out = gsap.parseEase('Out') || 'power3.out'
+
+  // Draw giant "FAHRI" slat wordmark with seeded drips
+  const cols = isDesktop ? 240 : 150
+  const texCanvas = document.createElement('canvas')
+  texCanvas.width = 2400
+  texCanvas.height = 440
+  const tctx = texCanvas.getContext('2d')
+
+  tctx.fillStyle = '#000'
+  tctx.fillRect(0, 0, 2400, 440)
+  tctx.fillStyle = '#fff'
+  tctx.font = '700 300px Syncopate, Arial, sans-serif'
+  tctx.textAlign = 'center'
+  tctx.save()
+  tctx.translate(1200, 352)
+  tctx.scale(0.98, 1.08)
+  tctx.fillText('FAHRI', 0, 0)
+  tctx.restore()
+
+  const imgData = tctx.getImageData(0, 0, 2400, 440)
+  const data = imgData.data
+  const rng = makeRng(7)
+  const colW = 2400 / cols
+
+  for (let c = 0; c < cols; c++) {
+    const x0 = Math.floor(c * colW)
+    const x1 = Math.floor((c + 1) * colW)
+    const br = 0.7 + rng() * 0.2
+    let topY = 440
+    let botY = 0
+
+    for (let y = 0; y < 440; y++) {
+      for (let x = x0; x < x1; x++) {
+        const idx = (y * 2400 + x) * 4
+        if (data[idx] > 20) {
+          if (y < topY) topY = y
+          if (y > botY) botY = y
+          data[idx] = data[idx + 1] = data[idx + 2] = Math.round(data[idx] * br)
+        }
+      }
+    }
+
+    if (topY < botY) {
+      const dripUp = Math.round(rng() * rng() * 60)
+      const dripDn = Math.round(rng() * rng() * 90)
+      const stripeW = Math.max(1, Math.round((x1 - x0) * 0.34))
+      const sx0 = x0 + Math.floor((x1 - x0 - stripeW) / 2)
+      const val = Math.round(255 * br)
+
+      for (let y = Math.max(0, topY - dripUp); y < topY; y++) {
+        for (let x = sx0; x < sx0 + stripeW; x++) {
+          const idx = (y * 2400 + x) * 4
+          data[idx] = data[idx + 1] = data[idx + 2] = val
+        }
+      }
+      for (let y = botY + 1; y <= Math.min(439, botY + dripDn); y++) {
+        for (let x = sx0; x < sx0 + stripeW; x++) {
+          const idx = (y * 2400 + x) * 4
+          data[idx] = data[idx + 1] = data[idx + 2] = val
+        }
+      }
+    }
   }
-]
+  tctx.putImageData(imgData, 0, 0)
+
+  const wmSlat = slatCanvas(
+    wordmarkCanvas.value,
+    [
+      {
+        type: 'canvas',
+        el: texCanvas,
+        config: {
+          xSquares: cols,
+          ySquares: 60,
+          blackPoint: 255,
+          whitePoint: reducedMotion ? 0 : 255.5,
+          bgOpacity: 0
+        }
+      }
+    ],
+    { fill: '#f0e2d4' }
+  )
+
+  if (reducedMotion || !gsap) return
+
+  if (wmSlat) {
+    gsap.to(wmSlat.layers[0].cfg, {
+      whitePoint: 0,
+      duration: 1.6,
+      delay: 0.35,
+      ease: Out
+    })
+  }
+
+  const splitLbl = new SplitText('.hero-label', { type: 'words' })
+  const wraps = [-150, 75, -75, 150]
+  gsap.from(splitLbl.words, {
+    scale: 0,
+    opacity: 0,
+    yPercent: (i) => wraps[i % wraps.length],
+    duration: 1.2,
+    delay: 0.25,
+    stagger: { each: 0.025, from: 'random' },
+    ease: Out
+  })
+
+  gsap.from(['.hero-nav', '.info-row'], {
+    yPercent: 60,
+    opacity: 0,
+    duration: 1.2,
+    delay: 0.3,
+    stagger: 0.1,
+    ease: Out
+  })
+
+  gsap.from('.hero-badge', {
+    scale: 0,
+    rotation: -25,
+    opacity: 0,
+    duration: 1.2,
+    delay: 0.5,
+    ease: Out
+  })
+
+  if (isDesktop) {
+    gsap.to(['.hero-label', '.wordmark-w'], {
+      yPercent: -100,
+      scale: 0.5,
+      opacity: 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero-scroll-area',
+        start: 'top top',
+        end: '50% bottom',
+        scrub: 0.25
+      }
+    })
+
+    const shrinkTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.hero-scroll-area',
+        start: '70% bottom',
+        end: 'bottom bottom',
+        scrub: 1
+      }
+    })
+    shrinkTl.to('.hero-w', { scale: 0.3, ease: Out, duration: 1 }, 0)
+    shrinkTl.to('.hero-s', { opacity: 0, duration: 0.33, ease: 'none' }, 0)
+  } else {
+    gsap.to(['.hero-label', '.wordmark-w'], {
+      yPercent: -60,
+      opacity: 0,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero-scroll-area',
+        start: 'top top',
+        end: '50% bottom',
+        scrub: 0.25
+      }
+    })
+    gsap.to('.hero-w', {
+      scale: 0.55,
+      ease: Out,
+      scrollTrigger: {
+        trigger: '.hero-scroll-area',
+        start: '50% bottom',
+        end: 'bottom bottom',
+        scrub: 1
+      }
+    })
+  }
+})
 </script>
 
 <template>
-  <section class="border-b border-slate-800/80 bg-navy-950 py-16 md:py-24">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12">
-      <!-- Left Editorial Column -->
-      <div class="lg:col-span-7">
-        <div class="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-navy-900 px-3.5 py-1.5 text-xs font-semibold text-accent-400">
-          <span>S1 Informatics — Diponegoro University</span>
-          <span class="text-slate-600">•</span>
-          <span class="text-slate-300">GPA 3.69/4.00</span>
-        </div>
+  <section class="hero-scroll-area relative h-[220vh] bg-[#c09272] lg:h-[260vh]">
+    <div class="hero-w sticky top-0 z-[1] h-screen w-full overflow-hidden bg-[#120c07]">
+      <!-- Subtle warm editorial backdrop -->
+      <div
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(201,146,106,0.18)_0%,rgba(18,12,7,0.92)_68%,#120c07_100%)]"
+      />
 
-        <h1 class="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl md:text-6xl">
-          I'm <span class="text-accent-400">Muhammad Fahri</span>
-        </h1>
-        <p class="mt-3 text-xl font-bold text-slate-300 sm:text-2xl">
-          Back-End Developer &amp; UI/UX Researcher
-        </p>
-
-        <p class="mt-5 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">
-          Building reliable web systems with Laravel, Golang, Node.js, and Vue.js while crafting
-          human-centered digital products validated through Figma, Maze, and SUS.
-        </p>
-
-        <!-- Primary Actions -->
-        <div class="mt-8 flex flex-wrap items-center gap-4">
-          <a
-            href="#projects"
-            class="inline-flex items-center gap-2 rounded-full bg-accent-400 px-7 py-3 text-xs font-extrabold tracking-widest text-navy-950 transition-colors hover:bg-accent-500"
-          >
-            MY PROJECTS
-          </a>
-          <a
-            href="#contact"
-            class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-navy-900 px-6 py-3 text-xs font-bold tracking-wider text-slate-200 transition-colors hover:border-accent-400 hover:text-white"
-          >
-            LET'S TALK
-          </a>
-        </div>
-
-        <!-- Credential Strip -->
-        <div class="mt-10 grid gap-4 border-t border-slate-800/80 pt-6 sm:grid-cols-2">
-          <div>
-            <p class="text-xs font-bold text-white">Awardee BSI Scholarship Unggulan 2024</p>
-            <p class="mt-1 text-xs text-slate-400">Academic &amp; leadership scholarship recipient</p>
-          </div>
-          <div>
-            <p class="text-xs font-bold text-white">Vice Chairman of Anforcom</p>
-            <p class="mt-1 text-xs text-slate-400">Annual Informatics Competition, Undip</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Visual & Expertise Column -->
-      <div class="space-y-4 lg:col-span-5">
-        <div class="overflow-hidden rounded-2xl border border-slate-800 bg-navy-900">
-          <div class="aspect-[4/4.3] w-full overflow-hidden bg-navy-850">
-            <slot name="portrait">
-              <img
-                src="https://placehold.co/480x520/151D31/38BDF8?text=Muhammad+Fahri"
-                alt="Muhammad Fahri"
-                class="h-full w-full object-cover object-top"
+      <!-- Bottom scrim -->
+      <div
+        class="hero-s relative z-[2] h-full w-full before:pointer-events-none before:absolute before:inset-0 before:bg-[linear-gradient(to_top,rgba(18,12,7,0.68)_0%,rgba(18,12,7,0.38)_28%,transparent_55%)]"
+      >
+        <!-- Nav -->
+        <nav
+          class="hero-nav absolute left-0 right-0 top-[calc(30*var(--u))] z-10 flex h-[calc(40*var(--u))] items-center justify-between px-[calc(28*var(--u))] lg:px-[calc(36*var(--u))]"
+        >
+          <div class="flex items-center gap-[calc(42*var(--u))]">
+            <a
+              href="#about"
+              class="mag font-label-caps inline-flex min-h-[24px] items-center gap-[calc(14*var(--u))] text-[max(11px,calc(13*var(--u)))] uppercase tracking-[0.06em]"
+            >
+              <span
+                class="h-[calc(15*var(--u))] w-[calc(30*var(--u))] border-y-[calc(2*var(--u))] border-[#f0e2d4]"
               />
-            </slot>
+              <span>ABOUT</span>
+            </a>
+            <a
+              href="#skills"
+              class="font-label-caps hidden min-h-[24px] items-center text-[max(11px,calc(13*var(--u)))] uppercase tracking-[0.06em] lg:inline-flex"
+            >
+              SKILLS
+            </a>
           </div>
+
+          <a
+            href="#top"
+            class="font-wide-display text-[max(14px,calc(26*var(--u)))] font-bold uppercase tracking-[0.01em] text-[#f0e2d4]"
+          >
+            FAHRI
+          </a>
+
+          <div class="flex items-center gap-[calc(26*var(--u))]">
+            <a
+              href="#projects"
+              class="font-label-caps hidden min-h-[24px] items-center text-[max(11px,calc(13*var(--u)))] uppercase tracking-[0.06em] lg:inline-flex"
+            >
+              PROJECTS
+            </a>
+            <a
+              href="#contact"
+              class="mag font-label-caps inline-flex h-[max(28px,calc(35*var(--u)))] items-center justify-center rounded-full bg-[#c9926a] px-[calc(22*var(--u))] text-[max(11px,calc(12.5*var(--u)))] uppercase tracking-[0.06em] text-[#f0e2d4]"
+            >
+              CONTACT
+            </a>
+          </div>
+        </nav>
+
+        <!-- Hero Label -->
+        <p
+          class="hero-label font-label-caps absolute left-[calc(20*var(--u))] top-[calc(84*var(--u))] z-[5] text-[max(11px,calc(20*var(--u)))] uppercase tracking-[0.09em] text-[#f0e2d4] lg:left-[calc(52*var(--u))] lg:top-[calc(132*var(--u))]"
+        >
+          BACK-END DEVELOPER &amp; UI/UX RESEARCHER
+        </p>
+
+        <!-- Circular Badge -->
+        <a
+          href="#projects"
+          class="hero-badge mag font-label-caps absolute left-1/2 top-[calc(136*var(--u))] z-[6] flex h-[calc(104*var(--u))] w-[calc(104*var(--u))] -translate-x-1/2 items-center justify-center rounded-full border-[calc(1.5*var(--u))] border-[#f0e2d4]/90 text-center text-[max(11px,calc(11.5*var(--u)))] uppercase leading-[1.35] tracking-[0.06em] lg:bottom-[max(calc(372*var(--u)),calc(18px+182*var(--u)))] lg:left-[calc(50%-58*var(--u))] lg:top-auto lg:h-[calc(146*var(--u))] lg:w-[calc(146*var(--u))] lg:translate-x-0"
+        >
+          <span>BSI<br />AWARDEE<br />2024</span>
+        </a>
+
+        <!-- Giant Slat Wordmark -->
+        <div
+          class="wordmark-w absolute bottom-[calc(34px+92*var(--u))] left-1/2 z-[5] h-[calc(70*var(--u))] w-[calc(358*var(--u))] -translate-x-1/2 [filter:drop-shadow(0_calc(3*var(--u))_calc(14*var(--u))_rgba(10,6,3,0.55))] lg:bottom-[max(calc(176*var(--u)),8px)] lg:h-[calc(182*var(--u))] lg:w-[calc(980*var(--u))]"
+        >
+          <canvas ref="wordmarkCanvas" class="block h-full w-full" />
         </div>
 
-        <div class="rounded-2xl border border-slate-800 bg-navy-900 p-5">
-          <p class="mb-4 text-xs font-extrabold tracking-widest text-slate-300">MY EXPERTISE</p>
-          <div class="space-y-3.5">
-            <div v-for="item in expertiseBars" :key="item.label">
-              <div class="mb-1 flex justify-between gap-2 text-xs font-semibold text-slate-200">
-                <span>{{ item.label }}</span>
-                <span class="shrink-0 text-accent-400">{{ item.level }}</span>
-              </div>
-              <p class="mb-1.5 text-[11px] text-slate-400">{{ item.detail }}</p>
-              <div class="h-1.5 w-full overflow-hidden rounded-full bg-navy-950">
-                <div class="h-full rounded-full bg-accent-400" :style="{ width: item.width }"></div>
-              </div>
-            </div>
+        <!-- Info Row -->
+        <div
+          class="info-row absolute bottom-[34px] left-[calc(12*var(--u))] right-[calc(12*var(--u))] z-[5] grid grid-cols-3 text-center lg:bottom-[calc(52*var(--u))] lg:left-[calc(425*var(--u))] lg:right-[calc(10*var(--u))]"
+        >
+          <div class="px-[calc(10*var(--u))]">
+            <p class="font-label-caps text-[max(11px,calc(13.5*var(--u)))] uppercase tracking-[0.06em]">
+              BACK-END DEV
+            </p>
+            <p class="font-label-caps mt-[calc(4*var(--u))] text-[max(11px,calc(9.5*var(--u)))] uppercase tracking-[0.08em] opacity-90">
+              LARAVEL · GIN · NODE
+            </p>
+          </div>
+          <div class="relative px-[calc(10*var(--u))] before:absolute before:-bottom-[calc(6*var(--u))] before:-top-[calc(6*var(--u))] before:left-0 before:w-[calc(1.5*var(--u))] before:bg-[#f0e2d4]">
+            <p class="font-label-caps text-[max(11px,calc(13.5*var(--u)))] uppercase tracking-[0.06em]">
+              UI/UX &amp; HCD
+            </p>
+            <p class="font-label-caps mt-[calc(4*var(--u))] text-[max(11px,calc(9.5*var(--u)))] uppercase tracking-[0.08em] opacity-90">
+              FIGMA · MAZE · SUS
+            </p>
+          </div>
+          <div class="relative px-[calc(10*var(--u))] before:absolute before:-bottom-[calc(6*var(--u))] before:-top-[calc(6*var(--u))] before:left-0 before:w-[calc(1.5*var(--u))] before:bg-[#f0e2d4]">
+            <p class="font-label-caps text-[max(11px,calc(13.5*var(--u)))] uppercase tracking-[0.06em]">
+              UNDIP INFORMATICS
+            </p>
+            <p class="font-label-caps mt-[calc(4*var(--u))] text-[max(11px,calc(9.5*var(--u)))] uppercase tracking-[0.08em] opacity-90">
+              GPA 3.69 / 4.00
+            </p>
           </div>
         </div>
       </div>

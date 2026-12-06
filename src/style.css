@@ -1,3 +1,67 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --dark: #120c07;
+  --deep: #29190c;
+  --stage: #edd9cf;
+  --cream: #f0e2d4;
+  --ember: #c9926a;
+  --clay: #6d4638;
+  --ink: #1c120a;
+  --sand: #c09272;
+  --slat-ink: #29190c;
+  --label-brown: #3a2618;
+
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --label: "Krona One", Arial, sans-serif;
+  --wide: "Syncopate", Arial, sans-serif;
+
+  --u: min(calc(100vw / 1440), calc(100vh / 900));
+}
+
+@media (max-width: 991px) {
+  :root {
+    --u: calc(100vw / 390);
+  }
+  @media (orientation: landscape) {
+    :root {
+      --u: calc(100vh / 390);
+    }
+  }
+}
+
+.font-serif-display {
+  font-family: var(--serif);
+}
+.font-label-caps {
+  font-family: var(--label);
+}
+.font-wide-display {
+  font-family: var(--wide);
+}
+
+@keyframes eq {
+  0% { transform: scaleY(0.25); }
+  100% { transform: scaleY(1); }
+}
+
+.sound-bar {
+  animation: eq 1s ease-in-out infinite alternate;
+}
+.sound-bar:nth-child(2) { animation-delay: -0.3s; }
+.sound-bar:nth-child(3) { animation-delay: -0.6s; }
+.sound-bar:nth-child(4) { animation-delay: -0.15s; }
+.sound-bar:nth-child(5) { animation-delay: -0.45s; }
+
+.sound-btn.off .sound-bar {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound-bar {
+    animation: none !important;
+    transform: scaleY(0.6);
+  }
+}
