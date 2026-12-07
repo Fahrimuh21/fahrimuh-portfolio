@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --dark: #120c07;
-  --deep: #29190c;
-  --stage: #edd9cf;
-  --cream: #f0e2d4;
-  --ember: #c9926a;
-  --clay: #6d4638;
-  --ink: #1c120a;
-  --sand: #c09272;
-  --slat-ink: #29190c;
-  --label-brown: #3a2618;
+  --dark: #080d17;
+  --deep: #0c1422;
+  --stage: #101b2c;
+  --cream: #eef4ff;
+  --ember: #58a6ff;
+  --clay: #a9b8cc;
+  --ink: #eef4ff;
+  --sand: #16243a;
+  --slat-ink: #0c1422;
+  --label-brown: #c4d2e5;
 
   --serif: "Cormorant Garamond", Georgia, serif;
   --label: "Krona One", Arial, sans-serif;

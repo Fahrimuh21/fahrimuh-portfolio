@@ -9,7 +9,7 @@ const bandCanvas = ref(null)
 onMounted(async () => {
   await document.fonts.load('600 40px "Cormorant Garamond"')
 
-  // Slat band strip transition (dark -> cream #edd9cf)
+  // Slat band strip transition between dark navy shades.
   const bTex = document.createElement('canvas')
   bTex.width = 600
   bTex.height = 200
@@ -36,7 +36,7 @@ onMounted(async () => {
         config: { xSquares: 150, ySquares: 40, blackPoint: 255, whitePoint: 0 }
       }
     ],
-    { bg: '#120c07', fill: '#edd9cf' }
+    { bg: '#080d17', fill: '#0c1422' }
   )
 
   const { gsap, SplitText } = window
@@ -70,23 +70,23 @@ onMounted(async () => {
 </script>
 
 <template>
-  <section id="about" class="relative z-[3] overflow-hidden bg-[#120c07] px-6 py-24 lg:min-h-[95vh] lg:px-[calc(52*var(--u))] lg:py-[calc(110*var(--u))]">
+  <section id="about" class="relative z-[3] overflow-hidden bg-[#080d17] px-6 py-24 lg:min-h-[95vh] lg:px-[calc(52*var(--u))] lg:py-[calc(110*var(--u))]">
     <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
       <div
         role="group"
-        aria-label="Portraits of Muhammad Fahri"
+        aria-label="Foto Muhammad Fahri / Portraits of Muhammad Fahri"
         class="mx-auto flex h-[300px] w-full max-w-[420px] items-end justify-center sm:h-[380px] lg:h-[440px]"
       >
         <img
           :src="portraitOne"
-          alt="Muhammad Fahri in a blue university blazer"
+          alt="Muhammad Fahri mengenakan blazer kampus biru / Muhammad Fahri in a blue university blazer"
           loading="lazy"
           decoding="async"
           class="h-[82%] w-auto max-w-[58%] object-contain object-bottom drop-shadow-[0_12px_24px_rgba(0,0,0,0.3)]"
         />
         <img
           :src="portraitTwo"
-          alt="Muhammad Fahri standing with arms crossed"
+          alt="Muhammad Fahri berdiri dengan tangan terlipat / Muhammad Fahri standing with arms crossed"
           loading="lazy"
           decoding="async"
           class="-ml-10 h-full w-auto max-w-[58%] object-contain object-bottom drop-shadow-[0_12px_24px_rgba(0,0,0,0.3)]"
@@ -95,14 +95,17 @@ onMounted(async () => {
 
       <div>
         <p
-          class="prologue-quote font-serif-display max-w-[calc(760*var(--u))] text-left text-[calc(26*var(--u))] font-semibold uppercase leading-[1.03] tracking-[-0.005em] text-[#f0e2d4] lg:ml-auto lg:text-right lg:text-[calc(44*var(--u))]"
+          class="prologue-quote font-serif-display max-w-[calc(760*var(--u))] text-left text-[calc(26*var(--u))] font-semibold leading-[1.08] tracking-[-0.005em] text-[#eef4ff] lg:ml-auto lg:text-right lg:text-[calc(44*var(--u))]"
         >
-          INFORMATICS UNDERGRADUATE AT DIPONEGORO UNIVERSITY BUILDING WEB SYSTEMS IN JAVASCRIPT, PHP, AND GOLANG WHILE CRAFTING HUMAN-CENTERED UI/UX AND MENTORING OSN &amp; BSI SCHOLARS
+          <span class="block">Mahasiswa Informatika Universitas Diponegoro. Membangun aplikasi web dan merancang pengalaman digital yang berpusat pada pengguna.</span>
+          <span class="mt-3 block text-[0.58em] font-medium leading-[1.2] text-[#a9b8cc]">
+            Informatics student at Diponegoro University. Building web applications and designing human-centered digital experiences.
+          </span>
         </p>
 
         <div class="mt-12 flex justify-center lg:mt-16">
-          <p class="prologue-tag font-label-caps text-[max(11px,calc(11.5*var(--u)))] uppercase tracking-[0.06em] text-[#f0e2d4]">
-            • • • &nbsp; ABOUT ME &nbsp; • • •
+          <p class="prologue-tag font-label-caps text-[max(11px,calc(11.5*var(--u)))] uppercase tracking-[0.06em] text-[#58a6ff]">
+            • • • &nbsp; TENTANG SAYA / ABOUT ME &nbsp; • • •
           </p>
         </div>
       </div>
@@ -110,7 +113,7 @@ onMounted(async () => {
   </section>
 
   <!-- Slat Band Transition -->
-  <div class="relative z-[3] h-[16vh] bg-[#120c07] lg:h-[26vh]">
+  <div class="relative z-[3] h-[16vh] bg-[#080d17] lg:h-[26vh]">
     <canvas ref="bandCanvas" class="block h-full w-full" />
   </div>
 </template>

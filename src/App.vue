@@ -7,7 +7,7 @@ import ProjectsShowcase from './components/ProjectsShowcase.vue'
 import ContactSection from './components/ContactSection.vue'
 
 const soundOff = ref(false)
-const onLightStage = ref(false)
+const onBlueStage = ref(false)
 
 onMounted(() => {
   const { gsap, ScrollTrigger, CustomEase } = window
@@ -51,13 +51,13 @@ onMounted(() => {
   })
 
   ScrollTrigger.create({
-    trigger: '#stage-light',
+    trigger: '#stage-blue',
     start: 'top 10%',
     end: 'bottom top',
-    onEnter: () => { onLightStage.value = true },
-    onLeave: () => { onLightStage.value = false },
-    onEnterBack: () => { onLightStage.value = true },
-    onLeaveBack: () => { onLightStage.value = false }
+    onEnter: () => { onBlueStage.value = true },
+    onLeave: () => { onBlueStage.value = false },
+    onEnterBack: () => { onBlueStage.value = true },
+    onLeaveBack: () => { onBlueStage.value = false }
   })
 
   if (window.matchMedia('(hover: hover)').matches && !reducedMotion) {
@@ -89,27 +89,31 @@ onMounted(() => {
 </script>
 
 <template>
-  <div id="top" class="min-h-screen bg-[#120c07] text-[#f0e2d4]">
+  <div id="top" class="min-h-screen bg-[#080d17] text-[#eef4ff]">
     <!-- Fixed Sound / Equaliser Toggle -->
     <button
       type="button"
       class="sound-btn fixed bottom-[22px] left-[18px] z-50 flex h-6 w-7 cursor-pointer items-end justify-between gap-[3px] bg-transparent p-1 max-lg:left-auto max-lg:right-[18px]"
       :class="{ off: soundOff }"
-      aria-label="Toggle ambient sound"
+      :aria-label="
+        soundOff
+          ? 'Lanjutkan animasi indikator / Resume indicator animation'
+          : 'Jeda animasi indikator / Pause indicator animation'
+      "
       @click="soundOff = !soundOff"
     >
       <span
         v-for="n in 5"
         :key="n"
         class="sound-bar h-full w-[2px] origin-bottom transition-colors duration-300"
-        :class="onLightStage ? 'bg-[#1c120a]' : 'bg-[#f0e2d4]'"
+        :class="onBlueStage ? 'bg-[#58a6ff]' : 'bg-[#eef4ff]'"
       />
     </button>
 
     <main>
       <HeroSection />
       <WhoAmISection />
-      <div id="stage-light" class="bg-[#edd9cf] text-[#1c120a]">
+      <div id="stage-blue" class="bg-[#0c1422] text-[#eef4ff]">
         <ProjectsShowcase />
         <SkillsGrid />
         <ContactSection />

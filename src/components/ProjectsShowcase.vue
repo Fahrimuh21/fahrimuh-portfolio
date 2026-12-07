@@ -2,71 +2,105 @@
 import { ref, computed, onMounted } from 'vue'
 
 const selectedCategory = ref('All')
-const categories = ['All', 'Web & IoT', 'UI/UX']
+const categories = [
+  { value: 'All', label: 'Semua / All' },
+  { value: 'Web & IoT', label: 'Web & IoT' },
+  { value: 'UI/UX', label: 'UI/UX' }
+]
 
 const projects = [
   {
     title: 'Ruang Kita',
-    subtitle: 'Facility Reservation & Management System',
+    subtitle: {
+      id: 'Sistem Reservasi dan Pengelolaan Fasilitas',
+      en: 'Facility Reservation & Management System'
+    },
     type: 'Web & IoT',
-    role: 'Project Manager & Web Developer',
-    description:
-      'Coordinated team workflows and built a Vue.js + Laravel web application featuring responsive dashboards, facility reservation, availability scheduling, reporting, CSV export, and API integration.',
-    tags: ['Vue.js', 'Laravel', 'REST API', 'CSV Export'],
+    role: { id: 'Manajer Proyek & Pengembang Web', en: 'Project Manager & Web Developer' },
+    description: {
+      id: 'Saya mengoordinasikan kerja tim dan membangun aplikasi Vue.js + Laravel untuk reservasi fasilitas, jadwal ketersediaan, laporan, ekspor CSV, dan integrasi API.',
+      en: 'I coordinated team workflows and built a Vue.js + Laravel app for facility reservations, availability schedules, reports, CSV exports, and API integrations.'
+    },
+    tags: ['Vue.js', 'Laravel', 'REST API', 'Ekspor CSV / CSV Export'],
     link: 'https://github.com/Fahrimuh21/Reservasi-Fasilitas-',
-    linkLabel: 'View GitHub Repository'
+    linkLabel: { id: 'Lihat Repositori GitHub', en: 'View GitHub Repository' }
   },
   {
     title: 'NaspionTech',
-    subtitle: 'IoT-Based Nasogastric Tube Monitoring System',
+    subtitle: {
+      id: 'Sistem Pemantauan Selang Nasogastrik Berbasis IoT',
+      en: 'IoT-Based Nasogastric Tube Monitoring System'
+    },
     type: 'Web & IoT',
-    role: 'Full-Stack & IoT Developer',
-    description:
-      'Developed a responsive Vue.js monitoring dashboard and Node.js REST API integrated with HiveMQ MQTT for real-time sensor visualization, alert notifications, and monitoring history.',
-    tags: ['Vue.js', 'Node.js', 'HiveMQ MQTT', 'Real-Time'],
+    role: { id: 'Pengembang Full-Stack & IoT', en: 'Full-Stack & IoT Developer' },
+    description: {
+      id: 'Saya membangun dashboard pemantauan responsif dengan Vue.js dan REST API Node.js yang terhubung ke HiveMQ MQTT untuk visualisasi sensor, notifikasi, dan riwayat.',
+      en: 'I built a responsive Vue.js dashboard and Node.js REST API with HiveMQ MQTT for live sensor views, alerts, and monitoring history.'
+    },
+    tags: ['Vue.js', 'Node.js', 'HiveMQ MQTT', 'Waktu Nyata / Real-Time'],
     link: 'https://naspiontech.com/',
-    linkLabel: 'Visit NaspionTech'
+    linkLabel: { id: 'Kunjungi Situs', en: 'Visit Website' }
   },
   {
     title: 'TEPAT',
-    subtitle: 'Civic Service & Public Benefits Navigation Platform',
+    subtitle: {
+      id: 'Platform Layanan Publik dan Navigasi Bantuan Sosial',
+      en: 'Civic Services & Public Benefits Platform'
+    },
     type: 'UI/UX',
-    role: 'UI/UX Researcher & Designer',
-    description:
-      'Designed Human-Centered Design (HCD) flows and intuitive interfaces for core civic features: consultative assistance (TanyaHak), eligibility simulation (CekHak), and document management (SiapBerkas).',
-    tags: ['Figma', 'HCD', 'User Flows', 'Civic Tech'],
+    role: { id: 'Peneliti & Desainer UI/UX', en: 'UI/UX Researcher & Designer' },
+    description: {
+      id: 'Saya merancang alur dan antarmuka yang berpusat pada pengguna untuk konsultasi (TanyaHak), simulasi kelayakan (CekHak), dan pengelolaan dokumen (SiapBerkas).',
+      en: 'I designed human-centered flows for consultations (TanyaHak), benefit eligibility checks (CekHak), and document management (SiapBerkas).'
+    },
+    tags: ['Figma', 'HCD', 'Alur Pengguna / User Flows', 'Teknologi Layanan Publik / Civic Tech'],
     link: '',
     linkLabel: ''
   },
   {
     title: 'HigienKu',
-    subtitle: 'Culinary SME Sanitation Management App',
+    subtitle: {
+      id: 'Aplikasi Sanitasi untuk UMKM Kuliner',
+      en: 'Sanitation App for Culinary SMEs'
+    },
     type: 'UI/UX',
-    role: 'UI/UX Designer',
-    description:
-      'Created Figma prototypes and conducted Maze usability testing for culinary SMEs, featuring empathetic instructions and core modules including PindaiKu, HarianKu, and LaporKu.',
-    tags: ['Figma', 'Maze', 'Usability Testing', 'HCD'],
+    role: { id: 'Desainer UI/UX', en: 'UI/UX Designer' },
+    description: {
+      id: 'Saya membuat prototipe Figma dan menguji kegunaan dengan Maze. Fitur utamanya mencakup PindaiKu, HarianKu, dan LaporKu.',
+      en: 'I created Figma prototypes and ran Maze usability tests. Core modules include PindaiKu, HarianKu, and LaporKu.'
+    },
+    tags: ['Figma', 'Maze', 'Uji Kegunaan / Usability Testing', 'HCD'],
     link: '',
     linkLabel: ''
   },
   {
     title: 'REKSAKA',
-    subtitle: 'Youth & Guardian Companion App',
+    subtitle: {
+      id: 'Aplikasi Pendamping Remaja dan Wali',
+      en: 'Companion App for Youth & Guardians'
+    },
     type: 'UI/UX',
-    role: 'UI/UX Designer',
-    description:
-      'Crafted a calming, empathetic companion experience with reduced cognitive load for teens and guardians, featuring Peta Diri, Ruang Latih, and Cermin Pendamping.',
-    tags: ['Figma', 'Empathetic Copy', 'HCD', 'Usability Testing'],
+    role: { id: 'Desainer UI/UX', en: 'UI/UX Designer' },
+    description: {
+      id: 'Saya merancang pengalaman pendamping yang tenang dan suportif bagi remaja serta wali melalui fitur Peta Diri, Ruang Latih, dan Cermin Pendamping.',
+      en: 'I designed a calm, supportive experience for teens and guardians through Peta Diri, Ruang Latih, and Cermin Pendamping.'
+    },
+    tags: ['Figma', 'Konten Empatik / Empathetic Copy', 'HCD', 'Uji Kegunaan / Usability Testing'],
     link: '',
     linkLabel: ''
   },
   {
     title: 'MindBridge',
-    subtitle: 'Emotion Recognition App for Children',
+    subtitle: {
+      id: 'Aplikasi Pengenalan Emosi untuk Anak',
+      en: 'Emotion Recognition App for Children'
+    },
     type: 'UI/UX',
-    role: 'UI/UX Researcher & Designer',
-    description:
-      'Designed an application helping children with alexithymia recognize emotions using Design Thinking, interactive prototyping, Maze testing, and System Usability Scale (SUS) evaluation.',
+    role: { id: 'Peneliti & Desainer UI/UX', en: 'UI/UX Researcher & Designer' },
+    description: {
+      id: 'Saya merancang aplikasi yang membantu anak dengan alexithymia mengenali emosi melalui Design Thinking, prototipe interaktif, pengujian Maze, dan evaluasi SUS.',
+      en: 'I designed an app to help children with alexithymia recognize emotions through Design Thinking, interactive prototypes, Maze tests, and SUS evaluation.'
+    },
     tags: ['Design Thinking', 'Maze', 'SUS', 'Figma'],
     link: '',
     linkLabel: ''
@@ -79,12 +113,12 @@ const filteredProjects = computed(() => {
 })
 
 const awards = [
-  { badge: '1st Place', title: 'UI/UX Challenge FIKOMDIGI FEST 2026', role: 'UI/UX Researcher & Designer' },
-  { badge: '2nd Place', title: 'HI-TECH 8 UI/UX Competition 2026', role: 'UI/UX Researcher & Designer' },
-  { badge: '3rd Place', title: 'Silogy National Competition 2026', role: 'UI/UX Researcher & Designer' },
-  { badge: 'Top 7 Finalist', title: 'UXVIDIA Arkavidia 10.0 ITB 2026', role: 'UI/UX Researcher & Designer' },
-  { badge: 'Finalist', title: 'ICPC Asia Jakarta Regional Contest 2025', role: 'Competitive Programmer' },
-  { badge: 'Funded Proposal', title: 'PKM Karsa Cipta 2026', role: 'Software Engineer' }
+  { badge: 'Juara 1 / 1st Place', title: 'UI/UX Challenge FIKOMDIGI FEST 2026', role: 'Peneliti & Desainer UI/UX / UI/UX Researcher & Designer' },
+  { badge: 'Juara 2 / 2nd Place', title: 'HI-TECH 8 UI/UX Competition 2026', role: 'Peneliti & Desainer UI/UX / UI/UX Researcher & Designer' },
+  { badge: 'Juara 3 / 3rd Place', title: 'Silogy National Competition 2026', role: 'Peneliti & Desainer UI/UX / UI/UX Researcher & Designer' },
+  { badge: '7 Finalis Teratas / Top 7 Finalist', title: 'UXVIDIA Arkavidia 10.0 ITB 2026', role: 'Peneliti & Desainer UI/UX / UI/UX Researcher & Designer' },
+  { badge: 'Finalis / Finalist', title: 'ICPC Asia Jakarta Regional Contest 2025', role: 'Programmer Kompetitif / Competitive Programmer' },
+  { badge: 'Proposal Didanai / Funded Proposal', title: 'PKM Karsa Cipta 2026', role: 'Insinyur Perangkat Lunak / Software Engineer' }
 ]
 
 onMounted(() => {
@@ -109,33 +143,33 @@ onMounted(() => {
 </script>
 
 <template>
-  <section id="projects" class="border-b border-[#1c120a]/15 bg-[#edd9cf] py-20 text-[#1c120a] md:py-28">
+  <section id="projects" class="border-b border-[#c4d2e5]/15 bg-[#0c1422] py-20 text-[#eef4ff] md:py-28">
     <div class="mx-auto max-w-6xl px-6">
       <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <p class="font-label-caps text-[max(11px,calc(11.5*var(--u)))] uppercase tracking-[0.06em] text-[#3a2618]">
-            • • • &nbsp; UNIQUENESS &nbsp; • • •
+          <p class="font-label-caps text-[max(11px,calc(11.5*var(--u)))] uppercase tracking-[0.06em] text-[#58a6ff]">
+            • • • &nbsp; PILIHAN KARYA / SELECTED WORK &nbsp; • • •
           </p>
-          <h2 class="font-serif-display mt-3 text-4xl font-semibold uppercase leading-[0.85] tracking-[-0.012em] text-[#1c120a] sm:text-6xl">
-            SELECTED<br />
-            <span class="pl-8 sm:pl-16">PROJECTS</span>
+          <h2 class="font-serif-display mt-3 text-4xl font-semibold leading-[0.9] tracking-[-0.012em] text-[#eef4ff] sm:text-6xl">
+            Proyek Pilihan<br />
+            <span class="pl-8 text-[#a9b8cc] sm:pl-16">Selected Work</span>
           </h2>
         </div>
 
         <div class="flex flex-wrap gap-2">
           <button
-            v-for="cat in categories"
-            :key="cat"
+            v-for="category in categories"
+            :key="category.value"
             type="button"
             class="font-label-caps rounded-full px-4 py-2 text-[11px] uppercase tracking-[0.06em] transition-colors"
             :class="
-              selectedCategory === cat
-                ? 'bg-[#1c120a] text-[#f0e2d4]'
-                : 'border border-[#1c120a]/25 bg-transparent text-[#3a2618] hover:border-[#1c120a]'
+              selectedCategory === category.value
+                ? 'bg-[#58a6ff] text-[#080d17]'
+                : 'border border-[#a9b8cc]/30 bg-transparent text-[#c4d2e5] hover:border-[#58a6ff] hover:text-[#eef4ff]'
             "
-            @click="selectedCategory = cat"
+            @click="selectedCategory = category.value"
           >
-            {{ cat }}
+            {{ category.label }}
           </button>
         </div>
       </div>
@@ -144,34 +178,41 @@ onMounted(() => {
         <article
           v-for="project in filteredProjects"
           :key="project.title"
-          class="proj-card flex flex-col justify-between rounded-2xl border border-[#1c120a]/15 bg-[#f5e7df] p-6 shadow-[0_10px_30px_rgba(60,35,15,0.08)] transition-colors hover:border-[#1c120a]/40"
+          class="proj-card flex flex-col justify-between rounded-2xl border border-[#a9b8cc]/15 bg-[#111c2d] p-6 transition-colors hover:border-[#58a6ff]/60"
         >
           <div>
             <slot :name="`screenshot-${project.title.toLowerCase().replace(/\s+/g, '-')}`" />
 
             <div class="flex items-center justify-between gap-2">
-              <span class="font-label-caps rounded-full bg-[#c9926a]/25 px-3 py-1 text-[10px] uppercase tracking-[0.06em] text-[#3a2618]">
+              <span class="font-label-caps rounded-full bg-[#58a6ff]/15 px-3 py-1 text-[10px] uppercase tracking-[0.06em] text-[#8fc4ff]">
                 {{ project.type }}
               </span>
-              <span class="text-[11px] font-semibold text-[#6d4638]">{{ project.role }}</span>
+              <span class="text-right text-[11px] font-semibold text-[#a9b8cc]">
+                {{ project.role.id }}<br />
+                <span class="font-normal text-[#8192aa]">{{ project.role.en }}</span>
+              </span>
             </div>
 
-            <h3 class="font-serif-display mt-4 text-2xl font-semibold uppercase text-[#1c120a]">
+            <h3 class="font-serif-display mt-4 text-2xl font-semibold uppercase text-[#eef4ff]">
               {{ project.title }}
             </h3>
-            <p class="mt-1 text-xs font-semibold text-[#6d4638]">{{ project.subtitle }}</p>
+            <p class="mt-1 text-xs font-semibold text-[#c4d2e5]">
+              {{ project.subtitle.id }}<br />
+              <span class="font-normal text-[#8e9eb4]">{{ project.subtitle.en }}</span>
+            </p>
 
-            <p class="mt-3 text-xs leading-relaxed text-[#3a2618]">
-              {{ project.description }}
+            <p class="mt-3 text-xs leading-relaxed text-[#d3deed]">
+              {{ project.description.id }}
+              <span class="mt-2 block text-[#a9b8cc]">{{ project.description.en }}</span>
             </p>
           </div>
 
-          <div class="mt-6 border-t border-[#1c120a]/10 pt-4">
+          <div class="mt-6 border-t border-[#a9b8cc]/15 pt-4">
             <div class="flex flex-wrap gap-1.5">
               <span
                 v-for="tech in project.tags"
                 :key="tech"
-                class="rounded bg-[#edd9cf] px-2.5 py-1 text-[10px] font-semibold text-[#3a2618]"
+                class="rounded bg-[#16243a] px-2.5 py-1 text-[10px] font-semibold text-[#c4d2e5]"
               >
                 {{ tech }}
               </span>
@@ -182,9 +223,9 @@ onMounted(() => {
                 :href="project.link"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-label-caps inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.06em] text-[#1c120a] underline-offset-4 hover:underline"
+                class="font-label-caps inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.06em] text-[#58a6ff] underline-offset-4 hover:underline"
               >
-                <span>{{ project.linkLabel }}</span>
+                <span>{{ project.linkLabel.id }} / {{ project.linkLabel.en }}</span>
                 <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -192,22 +233,21 @@ onMounted(() => {
         </article>
       </div>
 
-      <!-- Honors & Achievements -->
-      <div class="mt-16 rounded-2xl border border-[#1c120a]/15 bg-[#f5e7df] p-6 sm:p-8">
-        <p class="font-label-caps text-xs uppercase tracking-[0.08em] text-[#3a2618]">
-          HONORS &amp; ACHIEVEMENTS
+      <div class="mt-16 rounded-2xl border border-[#a9b8cc]/15 bg-[#111c2d] p-6 sm:p-8">
+        <p class="font-label-caps text-xs uppercase tracking-[0.08em] text-[#58a6ff]">
+          PRESTASI / HONORS &amp; ACHIEVEMENTS
         </p>
         <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div
             v-for="award in awards"
             :key="award.title"
-            class="rounded-xl border border-[#1c120a]/10 bg-[#edd9cf]/60 p-4"
+            class="rounded-xl border border-[#a9b8cc]/10 bg-[#16243a] p-4"
           >
-            <span class="font-label-caps text-[10px] uppercase tracking-[0.06em] text-[#6d4638]">
+            <span class="font-label-caps text-[10px] uppercase tracking-[0.06em] text-[#8fc4ff]">
               {{ award.badge }}
             </span>
-            <p class="mt-1 text-sm font-bold text-[#1c120a]">{{ award.title }}</p>
-            <p class="mt-1 text-xs text-[#3a2618]">{{ award.role }}</p>
+            <p class="mt-1 text-sm font-bold text-[#eef4ff]">{{ award.title }}</p>
+            <p class="mt-1 text-xs text-[#a9b8cc]">{{ award.role }}</p>
           </div>
         </div>
       </div>

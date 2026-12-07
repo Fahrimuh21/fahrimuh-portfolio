@@ -96,7 +96,7 @@ onMounted(async () => {
         }
       }
     ],
-    { fill: '#f0e2d4' }
+    { fill: '#eef4ff' }
   )
 
   if (reducedMotion || !gsap) return
@@ -191,8 +191,8 @@ onMounted(async () => {
 </script>
 
 <template>
-  <section class="hero-scroll-area relative h-[220vh] bg-[#c09272] lg:h-[260vh]">
-    <div class="hero-w sticky top-0 z-[1] h-screen w-full overflow-hidden bg-[#120c07]">
+  <section class="hero-scroll-area relative h-[220vh] bg-[#16243a] lg:h-[260vh]">
+    <div class="hero-w sticky top-0 z-[1] h-screen w-full overflow-hidden bg-[#080d17]">
       <img
         :src="heroBackground"
         alt=""
@@ -200,14 +200,14 @@ onMounted(async () => {
         class="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-[center_45%] opacity-40"
       />
 
-      <!-- Subtle warm editorial backdrop -->
+      <!-- Restrained blue tint keeps the portrait backdrop in the site palette. -->
       <div
-        class="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(circle_at_50%_45%,rgba(201,146,106,0.18)_0%,rgba(18,12,7,0.92)_68%,#120c07_100%)]"
+        class="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(circle_at_50%_45%,rgba(88,166,255,0.2)_0%,rgba(8,13,23,0.9)_68%,#080d17_100%)]"
       />
 
       <!-- Bottom scrim -->
       <div
-        class="hero-s relative z-[2] h-full w-full before:pointer-events-none before:absolute before:inset-0 before:bg-[linear-gradient(to_top,rgba(18,12,7,0.68)_0%,rgba(18,12,7,0.38)_28%,transparent_55%)]"
+        class="hero-s relative z-[2] h-full w-full before:pointer-events-none before:absolute before:inset-0 before:bg-[linear-gradient(to_top,rgba(8,13,23,0.78)_0%,rgba(8,13,23,0.45)_28%,transparent_55%)]"
       >
         <!-- Nav -->
         <nav
@@ -219,21 +219,21 @@ onMounted(async () => {
               class="mag font-label-caps inline-flex min-h-[24px] items-center gap-[calc(14*var(--u))] text-[max(11px,calc(13*var(--u)))] uppercase tracking-[0.06em]"
             >
               <span
-                class="h-[calc(15*var(--u))] w-[calc(30*var(--u))] border-y-[calc(2*var(--u))] border-[#f0e2d4]"
+                class="h-[calc(15*var(--u))] w-[calc(30*var(--u))] border-y-[calc(2*var(--u))] border-[#eef4ff]"
               />
-              <span>ABOUT</span>
+              <span>TENTANG / ABOUT</span>
             </a>
             <a
               href="#skills"
               class="font-label-caps hidden min-h-[24px] items-center text-[max(11px,calc(13*var(--u)))] uppercase tracking-[0.06em] lg:inline-flex"
             >
-              SKILLS
+              KEAHLIAN / SKILLS
             </a>
           </div>
 
           <a
             href="#top"
-            class="font-wide-display text-[max(14px,calc(26*var(--u)))] font-bold uppercase tracking-[0.01em] text-[#f0e2d4]"
+            class="font-wide-display text-[max(14px,calc(26*var(--u)))] font-bold uppercase tracking-[0.01em] text-[#eef4ff]"
           >
             FAHRI
           </a>
@@ -243,65 +243,75 @@ onMounted(async () => {
               href="#projects"
               class="font-label-caps hidden min-h-[24px] items-center text-[max(11px,calc(13*var(--u)))] uppercase tracking-[0.06em] lg:inline-flex"
             >
-              PROJECTS
+              PROYEK / PROJECTS
             </a>
             <a
               href="#contact"
-              class="mag font-label-caps inline-flex h-[max(28px,calc(35*var(--u)))] items-center justify-center rounded-full bg-[#c9926a] px-[calc(22*var(--u))] text-[max(11px,calc(12.5*var(--u)))] uppercase tracking-[0.06em] text-[#f0e2d4]"
+              class="mag font-label-caps inline-flex h-[max(28px,calc(35*var(--u)))] items-center justify-center rounded-full bg-[#58a6ff] px-[calc(22*var(--u))] text-[max(11px,calc(12.5*var(--u)))] uppercase tracking-[0.06em] text-[#080d17]"
             >
-              CONTACT
+              KONTAK / CONTACT
             </a>
           </div>
         </nav>
 
         <!-- Hero Label -->
         <p
-          class="hero-label font-label-caps absolute left-[calc(20*var(--u))] top-[calc(84*var(--u))] z-[5] text-[max(11px,calc(20*var(--u)))] uppercase tracking-[0.09em] text-[#f0e2d4] lg:left-[calc(52*var(--u))] lg:top-[calc(132*var(--u))]"
+          class="hero-label font-label-caps absolute left-[calc(20*var(--u))] top-[calc(84*var(--u))] z-[5] text-[max(11px,calc(15*var(--u)))] uppercase tracking-[0.09em] text-[#eef4ff] lg:left-[calc(52*var(--u))] lg:top-[calc(132*var(--u))] lg:text-[max(11px,calc(20*var(--u)))]"
         >
-          BACK-END DEVELOPER &amp; UI/UX RESEARCHER
+          PENGEMBANG BACK-END · RISET UI/UX
+          <span class="mt-1 block text-[0.78em] tracking-[0.07em] text-[#c4d2e5]">
+            BACK-END DEV · UI/UX RESEARCH
+          </span>
         </p>
 
         <!-- Circular Badge -->
         <a
           href="#projects"
-          class="hero-badge mag font-label-caps absolute left-1/2 top-[calc(136*var(--u))] z-[6] flex h-[calc(104*var(--u))] w-[calc(104*var(--u))] -translate-x-1/2 items-center justify-center rounded-full border-[calc(1.5*var(--u))] border-[#f0e2d4]/90 text-center text-[max(11px,calc(11.5*var(--u)))] uppercase leading-[1.35] tracking-[0.06em] lg:bottom-[max(calc(372*var(--u)),calc(18px+182*var(--u)))] lg:left-[calc(50%-58*var(--u))] lg:top-auto lg:h-[calc(146*var(--u))] lg:w-[calc(146*var(--u))] lg:translate-x-0"
+          class="hero-badge mag font-label-caps absolute left-1/2 top-[calc(230*var(--u))] z-[6] flex h-[calc(104*var(--u))] w-[calc(104*var(--u))] -translate-x-1/2 items-center justify-center rounded-full border-[calc(1.5*var(--u))] border-[#eef4ff]/90 text-center text-[max(11px,calc(11.5*var(--u)))] uppercase leading-[1.35] tracking-[0.06em] lg:bottom-[max(calc(372*var(--u)),calc(18px+182*var(--u)))] lg:left-[calc(50%-58*var(--u))] lg:top-auto lg:h-[calc(146*var(--u))] lg:w-[calc(146*var(--u))] lg:translate-x-0"
         >
-          <span>BSI<br />AWARDEE<br />2024</span>
+          <span>
+            <span class="block">BEASISWA BSI</span>
+            <span class="block text-[0.72em] text-[#c4d2e5]">BSI SCHOLARSHIP</span>
+            <span class="mt-1 block">2024</span>
+          </span>
         </a>
 
         <!-- Giant Slat Wordmark -->
         <div
-          class="wordmark-w absolute bottom-[calc(34px+92*var(--u))] left-1/2 z-[5] h-[calc(70*var(--u))] w-[calc(358*var(--u))] -translate-x-1/2 [filter:drop-shadow(0_calc(3*var(--u))_calc(14*var(--u))_rgba(10,6,3,0.55))] lg:bottom-[max(calc(176*var(--u)),8px)] lg:h-[calc(182*var(--u))] lg:w-[calc(980*var(--u))]"
+          class="wordmark-w absolute bottom-[calc(150px+92*var(--u))] left-1/2 z-[5] h-[calc(70*var(--u))] w-[calc(358*var(--u))] -translate-x-1/2 [filter:drop-shadow(0_calc(3*var(--u))_calc(14*var(--u))_rgba(10,6,3,0.55))] lg:bottom-[max(calc(176*var(--u)),8px)] lg:h-[calc(182*var(--u))] lg:w-[calc(980*var(--u))]"
         >
           <canvas ref="wordmarkCanvas" class="block h-full w-full" />
         </div>
 
-        <!-- Info Row -->
+        <!-- Portfolio summary -->
         <div
           class="info-row absolute bottom-[34px] left-[calc(12*var(--u))] right-[calc(12*var(--u))] z-[5] grid grid-cols-3 text-center lg:bottom-[calc(52*var(--u))] lg:left-[calc(425*var(--u))] lg:right-[calc(10*var(--u))]"
         >
           <div class="px-[calc(10*var(--u))]">
             <p class="font-label-caps text-[max(11px,calc(13.5*var(--u)))] uppercase tracking-[0.06em]">
-              BACK-END DEV
+              PENGEMBANG BACK-END
             </p>
             <p class="font-label-caps mt-[calc(4*var(--u))] text-[max(11px,calc(9.5*var(--u)))] uppercase tracking-[0.08em] opacity-90">
-              LARAVEL · GIN · NODE
+              BACK-END · LARAVEL · GIN · NODE
             </p>
           </div>
-          <div class="relative px-[calc(10*var(--u))] before:absolute before:-bottom-[calc(6*var(--u))] before:-top-[calc(6*var(--u))] before:left-0 before:w-[calc(1.5*var(--u))] before:bg-[#f0e2d4]">
+          <div class="relative px-[calc(10*var(--u))] before:absolute before:-bottom-[calc(6*var(--u))] before:-top-[calc(6*var(--u))] before:left-0 before:w-[calc(1.5*var(--u))] before:bg-[#eef4ff]">
             <p class="font-label-caps text-[max(11px,calc(13.5*var(--u)))] uppercase tracking-[0.06em]">
-              UI/UX &amp; HCD
+              RISET &amp; DESAIN UI/UX
             </p>
             <p class="font-label-caps mt-[calc(4*var(--u))] text-[max(11px,calc(9.5*var(--u)))] uppercase tracking-[0.08em] opacity-90">
-              FIGMA · MAZE · SUS
+              UI/UX RESEARCH · FIGMA · MAZE
             </p>
           </div>
-          <div class="relative px-[calc(10*var(--u))] before:absolute before:-bottom-[calc(6*var(--u))] before:-top-[calc(6*var(--u))] before:left-0 before:w-[calc(1.5*var(--u))] before:bg-[#f0e2d4]">
+          <div class="relative px-[calc(10*var(--u))] before:absolute before:-bottom-[calc(6*var(--u))] before:-top-[calc(6*var(--u))] before:left-0 before:w-[calc(1.5*var(--u))] before:bg-[#eef4ff]">
             <p class="font-label-caps text-[max(11px,calc(13.5*var(--u)))] uppercase tracking-[0.06em]">
-              UNDIP INFORMATICS
+              MAHASISWA INFORMATIKA
+            </p>
+            <p class="font-label-caps mt-[calc(4*var(--u))] text-[max(11px,calc(9.5*var(--u)))] uppercase tracking-[0.08em] text-[#c4d2e5]">
+              UNDIP INFORMATICS STUDENT
             </p>
             <p class="font-label-caps mt-[calc(4*var(--u))] text-[max(11px,calc(9.5*var(--u)))] uppercase tracking-[0.08em] opacity-90">
-              GPA 3.69 / 4.00
+              IPK / GPA 3.69
             </p>
           </div>
         </div>

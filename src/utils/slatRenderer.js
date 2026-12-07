@@ -11,7 +11,7 @@ export function hexToRgb(hex) {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => v / 255)
 }
 
-export function slatCanvas(canvas, layers, { bg = '#120c07', fill = '#f0e2d4' } = {}) {
+export function slatCanvas(canvas, layers, { bg = '#080d17', fill = '#eef4ff' } = {}) {
   const gl = canvas.getContext('webgl', {
     alpha: true,
     antialias: false,
