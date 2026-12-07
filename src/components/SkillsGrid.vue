@@ -1,18 +1,26 @@
 <script setup>
 import { ref, computed } from 'vue'
+import figmaLogo from '../assets/Figma.png'
+import goLogo from '../assets/Go.png'
+import javascriptLogo from '../assets/Javascript.png'
+import laravelLogo from '../assets/laravel.png'
+import mazeLogo from '../assets/Maze.png'
+import nodeLogo from '../assets/node.png'
+import tailwindLogo from '../assets/tailwind.png'
+import vueLogo from '../assets/vue.png'
 
 const selectedTab = ref('All')
 const tabs = ['All', 'Back-End', 'Front-End', 'UI/UX']
 
 const skills = [
-  { name: 'HTML / CSS / JS', short: 'JS', category: 'Front-End', subtitle: 'Web Fundamentals' },
-  { name: 'Vue.js', short: 'VU', category: 'Front-End', subtitle: 'SPA & Reactivity' },
-  { name: 'Laravel', short: 'LV', category: 'Back-End', subtitle: 'PHP & Eloquent' },
-  { name: 'Golang & Gin', short: 'GO', category: 'Back-End', subtitle: 'High-Perf APIs' },
-  { name: 'Node.js', short: 'NJ', category: 'Back-End', subtitle: 'REST & MQTT' },
-  { name: 'Figma', short: 'FG', category: 'UI/UX', subtitle: 'Prototyping & HCD' },
-  { name: 'Tailwind CSS', short: 'TW', category: 'Front-End', subtitle: 'Utility-First UI' },
-  { name: 'Maze & SUS', short: 'UX', category: 'UI/UX', subtitle: 'Usability Testing' }
+  { name: 'HTML / CSS / JS', image: javascriptLogo, category: 'Front-End', subtitle: 'Web Fundamentals' },
+  { name: 'Vue.js', image: vueLogo, category: 'Front-End', subtitle: 'SPA & Reactivity' },
+  { name: 'Laravel', image: laravelLogo, category: 'Back-End', subtitle: 'PHP & Eloquent' },
+  { name: 'Golang & Gin', image: goLogo, category: 'Back-End', subtitle: 'High-Perf APIs' },
+  { name: 'Node.js', image: nodeLogo, category: 'Back-End', subtitle: 'REST & MQTT' },
+  { name: 'Figma', image: figmaLogo, category: 'UI/UX', subtitle: 'Prototyping & HCD' },
+  { name: 'Tailwind CSS', image: tailwindLogo, category: 'Front-End', subtitle: 'Utility-First UI' },
+  { name: 'Maze & SUS', image: mazeLogo, category: 'UI/UX', subtitle: 'Usability Testing' }
 ]
 
 const filteredSkills = computed(() => {
@@ -70,8 +78,15 @@ const additionalSkills = [
             :key="skill.name"
             class="flex aspect-square flex-col items-center justify-center rounded-2xl border border-[#1c120a]/15 bg-[#f5e7df] p-4 text-center transition-colors hover:border-[#1c120a]/45"
           >
-            <div class="font-label-caps flex h-12 w-12 items-center justify-center rounded-xl bg-[#1c120a] text-xs text-[#f0e2d4]">
-              {{ skill.short }}
+            <div class="flex h-14 w-14 items-center justify-center rounded-xl bg-white p-2">
+              <img
+                :src="skill.image"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                class="max-h-full max-w-full object-contain"
+              />
             </div>
             <p class="mt-3 text-xs font-bold text-[#1c120a]">{{ skill.name }}</p>
             <p class="mt-0.5 text-[10px] text-[#6d4638]">{{ skill.subtitle }}</p>

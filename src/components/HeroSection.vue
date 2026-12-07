@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import { slatCanvas, makeRng } from '../utils/slatRenderer'
+import heroBackground from '../assets/Background.png'
 
 const wordmarkCanvas = ref(null)
 
@@ -192,9 +193,16 @@ onMounted(async () => {
 <template>
   <section class="hero-scroll-area relative h-[220vh] bg-[#c09272] lg:h-[260vh]">
     <div class="hero-w sticky top-0 z-[1] h-screen w-full overflow-hidden bg-[#120c07]">
+      <img
+        :src="heroBackground"
+        alt=""
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-[center_45%] opacity-40"
+      />
+
       <!-- Subtle warm editorial backdrop -->
       <div
-        class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(201,146,106,0.18)_0%,rgba(18,12,7,0.92)_68%,#120c07_100%)]"
+        class="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(circle_at_50%_45%,rgba(201,146,106,0.18)_0%,rgba(18,12,7,0.92)_68%,#120c07_100%)]"
       />
 
       <!-- Bottom scrim -->
